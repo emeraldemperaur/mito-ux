@@ -22,7 +22,7 @@ const Documentation = () => {
         return () => observer.disconnect();
     }, []);
 
-    const storybookBaseUrl = "https://6a657230d0c8812ee04774fc-jnfasftpdt.chromatic.com/";
+    const storybookBaseUrl = "https://prometheus--6a657230d0c8812ee04774fc.chromatic.com/";
     
     const themedUrl = `${storybookBaseUrl}?theme=${isDarkMode ? 'dark' : 'light'}`;
 
