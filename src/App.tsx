@@ -52,8 +52,8 @@ function App() {
       {location.pathname === '/' && (
         <div style={{ position: 'absolute', top: '70px', left: 0, right: 0, width: '100%', zIndex: 10 }}>
           <DripEffect 
-            color={isDarkMode ? "#000000" : "#111111"} 
             speed={0.5} 
+            darkMode={isDarkMode}
           />
         </div>
       )}
@@ -78,7 +78,7 @@ function App() {
         <Route path='agentic-ai' element={<AgenticAI/>}/>
         <Route path='*' element={<NotFound />} />
       </Routes>
-      <CodexFooter/>
+      <CodexFooter darkMode={isDarkMode} />
     </Box> 
     </>
   )

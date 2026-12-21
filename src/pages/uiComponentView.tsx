@@ -86,7 +86,7 @@ const UIComponents = ({ darkMode }: { darkMode: boolean }) => {
                                     <button className="copy-btn" onClick={() => handleCopy("npm install @mito/ui-components @mito/mcp-core", 0)} title="Copy to clipboard">
                                         {copiedId === 0 ? <i className="fa-solid fa-check" style={{ color: '#27c93f' }}></i> : <i className="fa-regular fa-copy"></i>}
                                     </button>
-                                    <code>npm install @mito/ui-components @mito/mcp-core</code>
+                                    <code>npm install @emeraldemperaur/mito-ui @emeraldemperaur/mito-ui-mcp</code>
                                 </div>
                             </AccordionItem>
                             

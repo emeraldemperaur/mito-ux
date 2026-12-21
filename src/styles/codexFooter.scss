@@ -97,6 +97,26 @@ body {
             }
         }
     }
+
+    .footer.footer-dark-mode {
+        --footer-background: #ffffff;
+
+        .content {
+            a, p {
+                color: #475569;
+                &:hover {
+                    color: #0f172a;
+                }
+            }
+            b {
+                color: #0f172a;
+            }
+        }
+
+        .footer-branding img {
+            filter: invert(1);
+        }
+    }
 }
 
 @keyframes bubble-size {

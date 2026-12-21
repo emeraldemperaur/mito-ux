@@ -2,7 +2,9 @@ import React from 'react';
 import '../styles/dripEffect.scss';
 
 export interface DripEffectProps {
-    /** The hex, rgb, or named color of the drips (default: '#000000') */
+    /** Toggle dark mode: '#ffffff' in dark mode, '#000000' in light mode (default: false) */
+    darkMode?: boolean;
+    /** Explicit hex, rgb, or named color override for the drips */
     color?: string;
     /** Multiplier for the drip speed. 1 is normal, 2 is twice as fast, 0.5 is half speed (default: 1) */
     speed?: number;
@@ -11,15 +13,18 @@ export interface DripEffectProps {
 }
 
 const DripEffect: React.FC<DripEffectProps> = ({ 
-    color = '#000000', 
+    darkMode = false,
+    color, 
     speed = 1,
     zIndex = 10 
 }) => {
+    const resolvedColor = color ?? (darkMode ? '#ffffff' : '#000000');
+
     return (
         <div 
             className="mito-drip-wrapper" 
             style={{ 
-                '--drip-color': color, 
+                '--drip-color': resolvedColor, 
                 '--drip-speed': speed,
                 zIndex 
             } as React.CSSProperties}

@@ -1,258 +1,423 @@
 # Mito UI
-## Vanguard Component Library & AI Context Server
+## Vanguard React Component Ecosystem, Command Lne Interface, MCP Server and Zaibatsu (Enterprise User & API License Key Management System)
 
-[![NPM Version](https://img.shields.io/npm/v/@emeraldemperaur/mito-ui.svg)](https://www.npmjs.com/package/@emeraldemperaur/mito-ui)
-![Changesets](https://img.shields.io/badge/maintained%20with-changesets-176de3?style=flat-square&logo=changesets&logoColor=white) 
+[![Storybook Docs](https://img.shields.io/badge/docs-mitoui.netlify.app-FF4785?style=flat-square&logo=storybook&logoColor=white)](https://mitoui.netlify.app/documentation)
+[![NPM UI Library](https://img.shields.io/npm/v/@emeraldemperaur/mito-ui.svg?style=flat-square&label=%40emeraldemperaur%2Fmito-ui)](https://www.npmjs.com/package/@emeraldemperaur/mito-ui)
+[![NPM MCP Server](https://img.shields.io/npm/v/@emeraldemperaur/mito-ui-mcp.svg?style=flat-square&label=%40emeraldemperaur%2Fmito-ui-mcp)](https://www.npmjs.com/package/@emeraldemperaur/mito-ui-mcp)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D20.0.0-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+![Changesets](https://img.shields.io/badge/maintained%20with-changesets-176de3?style=flat-square&logo=changesets&logoColor=white)
 
-<p align='justify'><strong>Mito UI</strong> is a modern, TypeScript-first component ecosystem engineered for the next generation of web applications. Beyond offering sleek, accessible, and production-ready primitives, Mito UI pioneers <strong>AI-ready architecture</strong> tailored for agent-driven experiences <em>(conversational interfaces, generative UI and RAG pipelines)</em> and designed to integrate seamlessly into AI coding environments via the Model Context Protocol (MCP).</p>
+<p align="justify"><strong>Mito UI</strong> is a TypeScript-first React component framework, full-stack scaffolding CLI, and Model Context Protocol (MCP) platform built for modern web applications and AI-assisted software engineering. By pairing multi-variant UI primitives <em>(streaming RAG workbenches, schema-driven xForms, smart-building VoIP consoles, ambient media stages, and 3D commerce surfaces)</em> with AST-verified contracts and zero-trust backend blueprints, Mito UI keeps autonomous coding agents grounded in production-tested architecture.</p>
+
+## Official Links & Documentation 🌐
+<ul>
+  <li><strong>Interactive Documentation &amp; Guides:</strong> <a href="https://mitoui.netlify.app/" target="_blank">mitoui.netlify.app</a></li>
+  <li><strong>Enterprise User &amp; API License Key Management System:</strong> <a href="https://mito-ui.vercel.app/dashboard" target="_blank">mito-ui.vercel.app/dashboard</a></li>
+  <li><strong>NPM Packages:</strong> <a href="https://www.npmjs.com/package/@emeraldemperaur/mito-ui" target="_blank"><code>@emeraldemperaur/mito-ui</code></a> &bull; <a href="https://www.npmjs.com/package/@emeraldemperaur/mito-ui-mcp" target="_blank"><code>@emeraldemperaur/mito-ui-mcp</code></a></li>
+</ul>
 
 ## Private Monorepository (Request Access) 🔐
-Access to the core source code is currently restricted.
-<a href="https://www.github.com/emeraldemperaur/mito-ui" target="_blank">Mito UI Repository</a>
+Core implementation repositories are maintained inside a private monorepo with restricted collaborator access:
+<ul>
+  <li><a href="https://github.com/emeraldemperaur/mito-ui" target="_blank"><strong>Mito UI Monorepo Root</strong> (<code>emeraldemperaur/mito-ui</code>)</a></li>
+  <li><a href="https://github.com/emeraldemperaur/mito-ui/tree/HEAD/apps/web" target="_blank"><strong>Zaibatsu</strong> (<code>mito-ui-web</code> — Enterprise User &amp; API License Key Management System)</a></li>
+  <li><a href="https://github.com/emeraldemperaur/mito-ui/tree/HEAD/packages/ui-components" target="_blank"><strong>UI Components &amp; Command Line Interface</strong> (<code>mito-ui</code> — React Component Library &amp; Full-Stack Scaffolder)</a></li>
+  <li><a href="https://github.com/emeraldemperaur/mito-ui/tree/HEAD/packages/mcp-server" target="_blank"><strong>MCP Server</strong> (<code>mito-ui-mcp</code> — Streamable HTTP &amp; Local Stdio AI Context Engine)</a></li>
+</ul>
 
-## Quick Start
-<p align='justify'>Read the <a href="https://6a657230d0c8812ee04774fc-jnfasftpdt.chromatic.com/" target="_blank">official Mito UI documentation</a> for comprehensive guides on React primitives, backend architectural blueprints and MCP server deployment.</p>
+---
 
-## Usage
+## Unified System Architecture
 
-#### Install Mito UI Component Library
-<p align='justify'>For standard React frontend application project:</p>
+The Mito UI platform coordinates four specialized subsystems across local workstations, CI pipelines, and cloud infrastructure:
 
-```bash
-npm install @emeraldemperaur/mito-ui
+<table>
+  <thead>
+    <tr>
+      <th>Subsystem</th>
+      <th>Package / Runtime</th>
+      <th>Architectural Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. UI Component Library</strong></td>
+      <td><code>@emeraldemperaur/mito-ui</code></td>
+      <td>57+ named-export React/TypeScript primitives and compound flagship modules across 4 architectural surface variants (<code>material</code>, <code>outline</code>, <code>neumorphic</code>, <code>skeuomorphic</code>) plus frosted <code>trueGlass</code> optics.</td>
+    </tr>
+    <tr>
+      <td><strong>2. CLI &amp; Scaffolder</strong></td>
+      <td><code>npx @emeraldemperaur/mito-ui &lt;cmd&gt;</code></td>
+      <td>Workstation authentication, one-command IDE MCP setup (<code>init-mcp</code>), AST source code auditing (<code>doctor</code>), gated backend template hydration (<code>add</code>), and full-stack scaffolding (<code>scaffold</code>, <code>vectorsigma</code>, <code>sportello</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>3. Dedicated MCP Server</strong></td>
+      <td><code>@emeraldemperaur/mito-ui-mcp</code></td>
+      <td>Node.js MCP server exposing 12 specialized tools, 2 dynamic component resources, and 1 orchestrated architect prompt over Remote Streamable HTTP (OAuth 2.1 + PKCE or Bearer) and Local <code>stdio</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>4. Zaibatsu Control Plane</strong></td>
+      <td><code>@emeraldemperaur/mito-ui-web</code></td>
+      <td>Next.js App Router platform orchestrating Clerk identity &amp; OAuth 2.1 discovery, Stripe one-time Pro licensing, 3-seat hardware fingerprint unification, and gated <code>/api/v1</code> blueprint delivery.</td>
+    </tr>
+  </tbody>
+</table>
+
+### Ecosystem Topology
+
+```text
+  ┌─────────────────────────────────────────────────────────────────────────────┐
+  │                        DEVELOPER WORKSTATION / CI                           │
+  │                                                                             │
+  │  ┌──────────────────────────────┐       ┌────────────────────────────────┐  │
+  │  │ AI IDE (Cursor / VS Code /   │       │ Terminal / CI Runner           │  │
+  │  │ Claude Code / Windsurf)      │       │ npx @emeraldemperaur/mito-ui   │  │
+  │  └──────┬────────────────┬──────┘       └───────────────┬────────────────┘  │
+  └─────────┼────────────────┼──────────────────────────────┼───────────────────┘
+            │                │                              │
+   Streamable HTTP      Local stdio                HTTPS /api/v1 Gate
+  (OAuth 2.1 / mk_)   (Offline Bundle)          (login / add / templates)
+            │                │                              │
+            ▼                ▼                              ▼
+  ┌──────────────────────────────────┐      ┌───────────────────────────────────┐
+  │   @emeraldemperaur/mito-ui-mcp   │      │  Zaibatsu (@mito-ui-web)          │
+  │  • 12 MCP Tools & TSX Validator  │◄────►│  • Next.js App Router Control API │
+  │  • 88 AST Specs (registry.json)  │ Seat │  • Clerk Auth & OAuth 2.1 Broker  │
+  │  • Offline Storybook Manifests   │ Sync │  • Stripe One-Time Pro Licensing  │
+  │  • 7 Flagship Module Generators  │      │  • 3-Seat SHA-256 Machine Quotas  │
+  └──────────────────────────────────┘      │  • Gated Backend Template Vault   │
+                                            └───────────────────────────────────┘
 ```
 
-#### Connect with AI Developer via MCP Server 
-<p align='justify'>Mito UI provides an official Model Context Protocol server, allowing AI IDEs to directly read the component registry, type definitions, and backend blueprints to facilitate a hallucination-resistant developer experience.</p>
+---
 
-##### Option A: Remote Enterprise Connection (Frictionless Authentication)
-<p align='justify'>For subscribed users, add the managed endpoint to the AI IDE's MCP configuration. Mito UI  utilizes Streamable HTTP in tandem with dynamic Clerk OAuth. IDE will automatically prompt a secure browser login with no API keys required.</p>
+## Quick Start
 
+### 1. Install the Core React UI Library (Free)
+```bash
+npm install @emeraldemperaur/mito-ui
+# or
+pnpm add @emeraldemperaur/mito-ui
+```
+
+### 2. Authenticate & Connect CLI + IDE MCP
+A single one-time Pro license key from the <a href="https://mito-ui.vercel.app/dashboard" target="_blank">Mito UI Dashboard</a> unlocks both the  Command Line Interface and the MCP Server across up to 3 hardware workstation seats.
+
+> **Tip:** Run `npx @emeraldemperaur/mito-ui <command>` anywhere for zero-install execution, or `pnpm exec mito-ui <command>` inside projects where the package is installed.
+
+```bash
+# 1. Authenticate your workstation (caches a 24-hour lease & binds 1 of 3 seats)
+npx @emeraldemperaur/mito-ui login --key <mk_your_license_key>
+
+# 2. Register Keyless Remote HTTP MCP (OAuth 2.1 + PKCE — recommended for Git repos)
+npx @emeraldemperaur/mito-ui init-mcp --oauth --cursor   # writes .cursor/mcp.json
+npx @emeraldemperaur/mito-ui init-mcp --oauth --vscode   # writes .vscode/mcp.json
+npx @emeraldemperaur/mito-ui init-mcp --oauth --claude   # writes .mcp.json
+
+# Offline / Air-Gapped Alternative: Register Local stdio MCP
+npx @emeraldemperaur/mito-ui init-mcp --local --cursor
+```
+
+---
+
+## CLI Reference (`@emeraldemperaur/mito-ui`)
+
+### Everyday Inspection, AST Audits & Blueprint Hydration
+```bash
+npx @emeraldemperaur/mito-ui whoami                    # Check active tier, email & 32-char Machine Seat ID
+npx @emeraldemperaur/mito-ui list                      # List registered components & JSDoc coverage
+npx @emeraldemperaur/mito-ui list --templates          # List server-gated Pro backend templates
+npx @emeraldemperaur/mito-ui doc AISportello           # Print full prop contract, slots & ref methods
+npx @emeraldemperaur/mito-ui doc VectorSigma --json    # Machine-readable JSON schema output
+npx @emeraldemperaur/mito-ui add ai/VercelAI           # Hydrate a licensed backend template into your repo
+npx @emeraldemperaur/mito-ui doctor src --strict       # Run AST & variant-encapsulation audit (exits 1 on errors)
+```
+
+### Full-Stack Scaffolding Suite
+Inspect every available workspace preset, component target, and AI streaming backend via `scaffold list`. All scaffolding commands support `--dir <path>`, `--feature <Name>`, `--design <material|outline|neumorphic|skeuomorphic>`, `--true-glass`, `--light`, `--no-backend`, `--dry-run`, `--force`, `--yes`, and `--json`.
+
+```bash
+# List all 15 workspace presets, 7 flagship components & 17 AI platform targets
+npx @emeraldemperaur/mito-ui scaffold list
+
+# 1. Flagship Component + Backend Integration Scaffolds
+npx @emeraldemperaur/mito-ui scaffold component Intercom --backend ButterflyMX --layout console --design skeuomorphic --true-glass
+npx @emeraldemperaur/mito-ui scaffold component AuthenticationUI --backend Cognito --layout chaimara --otp
+npx @emeraldemperaur/mito-ui scaffold component ProductCard --backend Shopify --layout showcase --carousel --3d
+npx @emeraldemperaur/mito-ui scaffold component MediaPlayer --backend S3 --design skeuomorphic
+npx @emeraldemperaur/mito-ui scaffold component UserProfileCard --backend StripeAPI --design material
+
+# 2. Dedicated VectorSigma Form Scaffolder (fluent chain or typed xFormSchema)
+npx @emeraldemperaur/mito-ui vectorsigma --mode chain --display dual --feature TelemetryConfigForm --design material
+npx @emeraldemperaur/mito-ui vectorsigma --mode schema --display codex --feature FlightManifestWizard --design skeuomorphic
+
+# 3. Dedicated AISportello AI Workbench Scaffolder (17 AI platforms)
+npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCopilot --design neumorphic --true-glass
+npx @emeraldemperaur/mito-ui sportello --platform aws-bedrock --bubble vanguard
+npx @emeraldemperaur/mito-ui sportello --platform python-fastapi --dir ./apps/ai-desk
+
+# 4. Full Workspace & Infrastructure Presets
+npx @emeraldemperaur/mito-ui scaffold workspace nextjs-vercel --dir ./my-portal
+npx @emeraldemperaur/mito-ui scaffold workspace logger-grafana
+npx @emeraldemperaur/mito-ui scaffold workspace shopify --dir ./my-store --run-cli
+```
+
+#### Workspace Presets (`scaffold workspace`)
+
+| Preset ID | Aliases | Generated Stack |
+| :--- | :--- | :--- |
+| `nextjs-vercel` | `nextjs`, `next`, `vercel` | Next.js 15 App Router + `GlobalUIProvider` + `transpilePackages` + `/api/health` + `vercel.json`. |
+| `react-vite-netlify` | `vite`, `netlify` | React 19 + Vite 6 + `GlobalUIProvider` + Netlify Functions + `netlify.toml`. |
+| `node-blank` | `node`, `nodejs` | Node.js 22+ TypeScript ESM service with `tsx` and native `node --test`. |
+| `express` | `express-api` | Express 5 TypeScript API with `helmet`, `cors`, `zod`, `X-Request-Id`, and graceful shutdown. |
+| `electron` | `desktop` | Sandboxed Electron shell (`contextIsolation: true`, `nodeIntegration: false`) + Vite + `electron-builder.yml`. |
+| `logger-grafana` | `logger`, `grafana`, `loki` | PII-redacting `EnterpriseLogger`, `GrafanaLokiTransport`, HTTP SIEM sink, and Grafana/Loki Compose stack. |
+| `docker` | `container`, `compose` | Multi-stage Node 22 Alpine `Dockerfile` (non-root UID 1001), `.dockerignore`, and `docker-compose.yml`. |
+| `playwright` | `pw` | Multi-browser Playwright E2E + `@axe-core/playwright` WCAG 2.2 AA accessibility suite. |
+| `cypress` | `cy` | Cypress E2E configuration, `cy.getByTestId` helper, and smoke spec. |
+| `storybook` | `sb` | Storybook 8.5+ (`@storybook/react-vite`) with Mito UI variant and dark-mode toolbar decorator. |
+| `amplify` | `aws-amplify`, `amplify-gen2` | AWS Amplify Gen 2 `auth/resource.ts`, `data/resource.ts` (Bedrock AI), and `backend.ts`. |
+| `github-actions` | `gha`, `ci` | `.github/workflows/ci.yml` (pnpm cache) and OIDC provenance npm publish workflow. |
+| `terraform` | `tf`, `iac` | Modular AWS ECS Fargate + CloudWatch Terraform configuration under `infra/terraform/`. |
+| `shopify` | `shopify-app` | Shopify gateway + `<ProductCard.Carousel coverflow3D>` catalog + optional `--run-cli` (`shopify app init`). |
+| `bigcommerce` | `stencil`, `bc` | `node-bigcommerce` OAuth adapter + stock-aware `<ProductCard />` grid + optional `--run-cli` (`stencil-cli init`). |
+
+#### Supported `sportello --platform` Targets (17)
+`vercel-ai`, `aws-bedrock`, `amplify-ai`, `openai`, `anthropic`, `gemini`, `xai`, `n8n`, `huggingface`, `ollama`, `langchain`, `sagemaker`, `watsonx`, `adacx`, `python-fastapi`, `node-backend`, `dotnet-webapi`.
+
+#### Headless CI/CD Audits
+Provide `MITO_UI_LICENSE_KEY` in CI runners or ephemeral containers to execute Mito UI CLI checks without interactive login or disk credential writes:
+
+```yaml
+- name: Audit Mito UI Usage
+  env:
+    MITO_UI_LICENSE_KEY: ${{ secrets.MITO_UI_LICENSE_KEY }}
+  run: npx @emeraldemperaur/mito-ui doctor src --strict
+```
+
+---
+
+## Model Context Protocol Server (`@emeraldemperaur/mito-ui-mcp`)
+
+### MCP Knowledge Graph & Dual-Transport Runtime Design
+
+```text
+  packages/ui-components (TypeScript AST + JSDoc + Storybook MDX/CSF)
+         │
+         ▼  Build-Time Compilation (`build:registry`)
+  ┌──────────────────────────────────────────────────────────────────┐
+  │  Bundled Offline Knowledge Artifacts                             │
+  │  • registry.json (88 registered AST component/sub-module specs)  │
+  │  • manifests/*   (Offline Storybook docs & live story examples)  │
+  │  • cliCatalog & integrationCatalog (7 full-stack module engines) │
+  └──────────────────────────────┬───────────────────────────────────┘
+                                 │
+                                 ▼
+  ┌──────────────────────────────────────────────────────────────────┐
+  │  @emeraldemperaur/mito-ui-mcp Runtime (Node.js >= 20 ESM)        │
+  │  • 12 Production Tools  • 2 Dynamic Resources  • 1 Guided Prompt │
+  ├──────────────────────────────┬───────────────────────────────────┤
+  │  Remote Streamable HTTP      │  Local Stdio Transport            │
+  │  POST / GET /mcp             │  `mito-ui-mcp --local`            │
+  │  • OAuth 2.1 + PKCE (Clerk)  │  • Offline registry & manifests   │
+  │  • Bearer `mk_` + Machine ID │  • Startup license/seat handshake │
+  │  • RFC 9728 Protected Meta   │                                   │
+  └──────────────────────────────┴───────────────────────────────────┘
+```
+
+### Manual IDE MCP Configuration
+
+**Option A — Remote Streamable HTTP via OAuth 2.1 + PKCE (Git-Safe):**
 ```json
 {
   "mcpServers": {
     "mito-ui": {
-      "url": "https://mito-ui.onrender.com/mcp",
-      "transport": "http"
+      "url": "[https://mito-ui-mcp.onrender.com/mcp](https://mito-ui-mcp.onrender.com/mcp)"
     }
   }
 }
 ```
+*(For VS Code `.vscode/mcp.json`, use top-level `"servers"` with `"type": "http"` and `"url": "https://mito-ui-mcp.onrender.com/mcp"`.)*
 
-##### Option B: Local CLI Connection (Authentication Key)
-<p align='justify'>Install the CLI package globally to run the server locally.</p>
-
-```bash
-npm install -g @emeraldemperaur/mito-ui-mcp
-```
-
-<p align='justify'>Configure the AI IDE to launch Mito UI MCP via <code>stdio</code>:</p>
-
+**Option B — Remote Streamable HTTP via Bearer License Key:**
 ```json
 {
   "mcpServers": {
-    "mito-ui-local": {
-      "command": "npx",
-      "args": [
-        "@emeraldemperaur/mito-ui-mcp", 
-        "--local", 
-        "--key", 
-        "user_secret_key_12345" 
-      ]
+    "mito-ui": {
+      "url": "[https://mito-ui-mcp.onrender.com/mcp](https://mito-ui-mcp.onrender.com/mcp)",
+      "headers": {
+        "Authorization": "Bearer <mk_your_license_key>",
+        "X-Mito-Machine-Id": "<your_32_char_machine_id>"
+      }
     }
   }
 }
 ```
+
+**Option C — Local Execution (`stdio`):**
+```json
+{
+  "mcpServers": {
+    "mito-ui": {
+      "command": "npx",
+      "args": ["-y", "@emeraldemperaur/mito-ui-mcp", "--local", "--key", "<mk_your_license_key>"]
+    }
+  }
+}
+```
+
 <ul>
-<li><a href="https://docs.openclaw.ai/gateway/configuration">Cursor MCP Configuration</a></li>
-<li><a href="https://windsurf.run/mcp/filesystem">WindSurf MCP Configuration</a></li>
-<li><a href="https://modelcontextprotocol.io/docs/develop/connect-remote-servers">Claude Desktop MCP Configuration</a></li>
-<li><a href="https://docs.replit.com/build/connect-via-mcp#share-an-install-link">Replit MCP Configuration</a></li>
-<li><a href="https://docs.devin.ai/cli/extensibility/mcp/configuration">Devin MCP Configuration</a></li>
-<li><a href="https://docs.openclaw.ai/gateway/configuration">OpenClaw MCP Configuration</a></li>
+  <li><a href="https://docs.cursor.com/context/model-context-protocol" target="_blank">Cursor MCP Setup Guide</a></li>
+  <li><a href="https://code.visualstudio.com/docs/copilot/chat/mcp-servers" target="_blank">VS Code Copilot MCP Setup Guide</a></li>
+  <li><a href="https://modelcontextprotocol.io/docs/develop/connect-remote-servers" target="_blank">Claude MCP Setup Guide</a></li>
+  <li><a href="https://docs.windsurf.com/windsurf/cascade/mcp" target="_blank">Windsurf MCP Setup Guide</a></li>
 </ul>
+
+### Production Tool Catalog (12 MCP Tools)
+
+| Category | Tool / Module | Purpose in Agent Workflows |
+| :--- | :--- | :--- |
+| **CLI Guidance** | `consult_cli_guide` | Synthesizes exact `npx @emeraldemperaur/mito-ui` commands, flags, seat rules, and troubleshooting steps. |
+| **Discovery & Docs** | `storybook_docs` | Queries bundled offline Storybook manifests (`docs-list` &rarr; `docs-show` &rarr; `docs-show-story`) for verified story code. |
+| **Discovery & Docs** | `search_components` | Searches all 57+ `@emeraldemperaur/mito-ui` exports and domain categories by keyword. |
+| **Schema & Contracts** | `inspect_component_schema` | Returns AST-extracted TypeScript prop contracts, composite slots, and imperative `ref` handle methods. |
+| **Static Verification** | `validate_mito_usage` | Statically checks generated TSX for non-existent components, deprecated props (`enableColorChecker` vs `enableChromaChecker`), and class misuse (`<VectorSigma />`). |
+| **Full-Stack Scaffolding** | `scaffold_feature` | Generates multi-file React + BFF/IPC projects for all 7 flagship modules across `turnkey`, `slot-overrides`, and `compound-root` tiers. |
+| **Architecture** | `consult_solutions_architect` | Recommends monorepo topologies, ORM/database wiring, and BFF boundaries for Mito UI apps. |
+| **Architecture** | `analyze_component_backend_pairing` | Maps UI workflows (`data-heavy-table`, `auth-and-billing`, `forms-and-mutations`, `realtime-notifications`) to Next.js, Remix, or Vite runtimes. |
+| **Design System** | `consult_design_system_principles` | Enforces 4px/8px spatial grids, `material` / `outline` / `neumorphic` / `skeuomorphic` + `trueGlass` rules, and WCAG 2.2 AA contrast. |
+| **Design System** | `GenerateThemeTokensTool` | Computes accessible light/dark CSS variables and `GlobalUIProvider` `themeColors` palettes from a brand hex color. |
+| **Reference Blueprints** | `ReferenceDemoTemplatesTool` | Supplies verified multi-component screen layouts (CRUD admin tables, auth portals, analytics dashboards). |
+| **DevOps & CI** | `DevOpsHelperTool` | Emits GitHub Actions workflows, Dockerfiles, and deployment configs tuned for Mito UI workspaces. |
+
+### MCP Resources & Guided Prompt
+
+| Primitive | Identifier | Description |
+| :--- | :--- | :--- |
+| **Resource** | `mito://components/{name}/status` | Stability tier, version, and deprecation metadata for any registered component. |
+| **Resource** | `mito://components/{name}/blueprint` | Complete JSON prop schema, usage examples, and MDX guidelines for a component. |
+| **Prompt** | `mito_architect_feature` | End-to-end orchestration loop: plans architecture &rarr; scaffolds flagship modules &rarr; inspects AST/Storybook contracts &rarr; checks design system rules &rarr; verifies TSX via `validate_mito_usage`. |
+
+---
+
+## Production-Ready Backend Templates & Compatible Components
+
+Licensed server blueprints pair Mito UI frontend components with OAuth/PKCE flows, webhook handlers, streaming BFF routes, and cloud SDK adapters:
+
+| Domain | Backend Templates (`add`) | Compatible Mito UI Components | Fastest CLI Scaffold |
+| :--- | :--- | :--- | :--- |
+| **AI, RAG & Agents** | `ai/VercelAI`, `ai/AmazonBedrock`, `ai/AmplifyAI`, `ai/xAI`, `ai/LangChain`, `ai/AmazonSagemaker`, `ai/Watsonx`, `ai/AdaCX`, `services/N8NAPI` | `AISportello`, `Codex`, `Loader`, `ErrorBoundary` | `npx @emeraldemperaur/mito-ui sportello --platform vercel-ai` |
+| **Authentication & Identity** | `authentication/Cognito`, `authentication/Firebase`, `authentication/AWSAmplify`, `authentication/Passkey`, `authentication/Federated`, `authentication/Biometrics`, `authentication/CryptoWallet`, `identity/Clerk` | `AuthenticationUI`, `OTPAuthentication`, `UserProfileCard`, `BusinessCard`, `PasswordInput` | `npx @emeraldemperaur/mito-ui scaffold component AuthenticationUI --backend Cognito --otp` |
+| **Billing & Subscriptions** | `billing/StripeAPI` | `UserProfileCard`, `CurrencyInput`, `CreditCardInput`, `Card`, `PillCard` | `npx @emeraldemperaur/mito-ui scaffold component UserProfileCard --backend StripeAPI` |
+| **E-Commerce & Storefronts** | `e-commerce/Shopify`, `e-commerce/BigCommerce`, `e-commerce/ShoppingCarts` | `ProductCard`, `ProductCard.Carousel`, `SearchRibbon`, `Modal`, `CurrencyConfig` | `npx @emeraldemperaur/mito-ui scaffold component ProductCard --backend Shopify --carousel --3d` |
+| **Smart Communications & VoIP** | `communication/ButterflyMX`, `communication/Twilio` | `Intercom`, `BusinessCard`, `ErrorBoundary` | `npx @emeraldemperaur/mito-ui scaffold component Intercom --backend ButterflyMX --layout console` |
+| **Cloud Storage & Multimedia** | `storage/S3` | `MediaPlayer`, `MediaCard`, `MediaControls`, `FileInput`, `Loader` | `npx @emeraldemperaur/mito-ui scaffold component MediaPlayer --backend S3` |
+| **Schema-Driven Forms (xForm)** | Pure TypeScript / Formik / Yup / Zod | `VectorSigma`, `Teletraan1`, `ConditionalTrigger`, `Codex`, `Accordion` | `npx @emeraldemperaur/mito-ui vectorsigma --mode schema --display codex` |
+| **Observability & Operations** | Grafana Loki, SIEM HTTP sinks, Docker, Terraform, GitHub Actions (`scaffold workspace`) | `GlobalUIProvider`, `DataTable`, `SearchRibbon`, `NumberCounter`, `LoaderGate` | `npx @emeraldemperaur/mito-ui scaffold workspace logger-grafana` |
+
+---
+
+## Zaibatsu: Enterprise User & API License Key Management System (`@emeraldemperaur/mito-ui-web`)
+
+**Zaibatsu** powers commercial entitlement, OAuth 2.1 identity federation, and hardware seat governance across the Mito UI developer ecosystem:
+
+<ul>
+  <li><strong>Clerk Identity &amp; Keyless OAuth 2.1 + PKCE:</strong> Authenticates developer dashboard sessions and brokers browser-based OAuth 2.1 tokens for MCP clients so teams can work without storing plaintext license keys in repository files.</li>
+  <li><strong>Stripe One-Time Pro Licensing:</strong> Orchestrates authenticated checkout sessions and verifies cryptographic Stripe webhooks to mint high-entropy <code>mk_</code> Pro license keys on completion.</li>
+  <li><strong>Unified 3-Seat Hardware Quota:</strong> Standard Pro licenses support 3 concurrent workstation seats shared across the CLI, local <code>stdio</code> MCP, and remote HTTP MCP. Workstations derive a deterministic 32-character SHA-256 machine fingerprint (<code>platform | arch | hostname | username</code>) so local CLI sessions and remote MCP requests with <code>X-Mito-Machine-Id</code> bind to the same seat.</li>
+  <li><strong>Self-Service Key Rotation &amp; Seat Reset:</strong> Developers can rotate a compromised key or clear occupied workstation bindings directly from <a href="https://mito-ui.vercel.app/dashboard" target="_blank"><code>/dashboard</code></a> in a single atomic operation.</li>
+</ul>
+
+### Entitlement & Workstation Seat Lifecycle
+
+```text
+  [Developer Browser]
+         │
+         ▼  1. Sign in via Clerk & complete Stripe Checkout
+  [Zaibatsu Next.js App] ◄──── 2. Signed Stripe Webhook (checkout.session.completed)
+         │                        Mints `mk_...` key & initializes maxSeats = 3
+         ▼
+  [Developer Dashboard (/dashboard)]
+   • Displays masked/copyable `mk_` key & active seat bindings (e.g. 2 / 3 seats)
+   • Self-service "Rotate Key & Reset Seats" atomic revocation + re-issuance
+         │
+         ├───────────────────────────────┬───────────────────────────────┐
+         ▼                               ▼                               ▼
+  [Mito UI CLI]             [Local Stdio MCP]              [Remote HTTP MCP]
+  `mito-ui login / add`         `mito-ui-mcp --local`          `OAuth 2.1` or `Bearer mk_`
+         │                               │                               │
+         └───────────────►  /api/v1 License & Seat Gate  ◄───────────────┘
+                         (Unifies seat via 32-char Machine ID)
+```
+
+---
 
 ## Design System Tenets
 <ul>
-<li><strong>Performance:</strong></li>
-<li><strong>ARIA Compliant Accessibility:</strong> Strict ARIA compliance across all primitives</li>
-<li><strong>Light vs. Dark Mode:</strong> Robust Light/Dark mode support</li>
-<li><strong>Theming Extensibility:</strong> Theming and styling customization support enabled via SCSS/CSS variables.</li>
-<li><strong>Agentic AI Compatibility:</strong> Strongly typed TypeScript full-stack components annotated with deep JSDoc context and metadata for LLM (Large Language Model) ingestion.</li>
+  <li><strong>Multi-Variant Surface Architecture:</strong> Cohesive rendering across <code>material</code>, <code>outline</code>, <code>neumorphic</code>, and <code>skeuomorphic</code> variants, combinable with frosted <code>trueGlass</code> optics and 3D tactile depth.</li>
+  <li><strong>Lean Runtime Performance:</strong> Tree-shakeable ESM and CJS bundles compiled with Rollup for fast hydration and minimal bundle overhead.</li>
+  <li><strong>Accessible by Construction:</strong> WAI-ARIA roles, keyboard navigation, focus management, and WCAG 2.2 AA contrast guardrails built into core primitives.</li>
+  <li><strong>First-Class Light &amp; Dark Mode:</strong> Variant-encapsulated styling managed globally through <code>GlobalUIProvider</code> or overridden per component tree.</li>
+  <li><strong>Agentic AI Determinism:</strong> Strongly typed TypeScript interfaces, compound sub-component namespaces, imperative <code>ref</code> handles, and rich JSDoc contracts structured for AST extraction.</li>
 </ul>
 
-## System Architecture Overview
-<p align='justify'>Mito UI ecosystem is structured as a scalable monorepo:</p>
-<ol>
-<li><strong>Mito UI Component Library</strong> <code>@emeraldemperaur/mito-ui</code>: Named Exports React UI component library.</li>
-<li><strong>Mito UI Backend Templates</strong> <code>@emeraldemperaur/mito-ui</code>: Scalable backend service & architectural blueprints.</li>
-<li><strong>Mito UI Model Context Protocol Server</strong> <code>@emeraldemperaur/mito-ui-mcp</code>: Dual-transport enabled AI context server via remote <code>Streamable HTTP</code> and localhost <code>StdioServerTransport</code>.</li>
-</ol>
+---
 
+## Technology Stack
 
-## Build Tools
-### 🎨 Frontend & Design Tools
+### 🎨 Frontend & Design Architecture
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![SCSS](https://img.shields.io/badge/SCSS-CC6699?style=for-the-badge&logo=sass&logoColor=white)
 ![Radix UI](https://img.shields.io/badge/Radix_UI-161618?style=for-the-badge&logo=radixui&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
 ![D3.js](https://img.shields.io/badge/D3.js-F9A03C?style=for-the-badge&logo=d3dotjs&logoColor=white)
 
-
-### 🛠 Dev Tools & Workflow
+### 🛠 CLI, Bundling & Quality Tooling
 ![PNPM Workspace](https://img.shields.io/badge/PNPM%20Workspace-222222?style=for-the-badge&logo=pnpm&logoColor=F69220)
-![Husky](https://img.shields.io/badge/Husky-000000?style=for-the-badge&logo=git&logoColor=white)
-![Jest](https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Rollup](https://img.shields.io/badge/Rollup-EC4A3F?style=for-the-badge&logo=rollupdotjs&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)
+![Husky](https://img.shields.io/badge/Husky-000000?style=for-the-badge&logo=git&logoColor=white)
 
-
-### 🖥️ UI Component Library Deployment
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+### 🖥️ Documentation & Visual Regression Deployment
 ![Storybook](https://img.shields.io/badge/Storybook-FF4785?style=for-the-badge&logo=storybook&logoColor=white)
 ![Chromatic](https://img.shields.io/badge/Chromatic-FC521F?style=for-the-badge&logo=chromatic&logoColor=white)
 ![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 
-### ☁️ Backend Templates & Build Tools
-#### AI & Machine Learning
-![Ada CX](https://img.shields.io/badge/Ada%20CX-0A0B0C?style=for-the-badge)
-![xAI](https://img.shields.io/badge/xAI-000000?style=for-the-badge&logo=x&logoColor=white)
-![Amazon Bedrock](https://img.shields.io/badge/Amazon%20Bedrock-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white)
-![Amazon SageMaker](https://img.shields.io/badge/Amazon%20SageMaker-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
+### ☁️ Backend Blueprints & Ecosystem Integrations
+![OAuth](https://img.shields.io/badge/OAuth_2.1-000000?style=for-the-badge)
+![Prisma ORM](https://img.shields.io/badge/Prisma%20ORM-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS_Bedrock_%26_S3-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white)
 ![Vercel AI SDK](https://img.shields.io/badge/Vercel%20AI%20SDK-000000?style=for-the-badge&logo=vercel&logoColor=white)
-![Watsonx](https://img.shields.io/badge/IBM%20Watsonx-052FAD?style=for-the-badge&logo=ibm&logoColor=white)
-
-#### Authentication, Identity & Security
-![Clerk](https://img.shields.io/badge/Clerk-6C47FF?style=for-the-badge&logo=clerk&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
-![Passport.js](https://img.shields.io/badge/Passport.js-34E27A?style=for-the-badge&logo=passport&logoColor=black)
-![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=JSON%20web%20tokens&logoColor=white)
-![OAuth](https://img.shields.io/badge/OAuth-000000?style=for-the-badge)
-![OpenID](https://img.shields.io/badge/OpenID-F78C40?style=for-the-badge&logo=openid&logoColor=white)
-![SIWE](https://img.shields.io/badge/SIWE-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white)
-![SimpleWebAuthn](https://img.shields.io/badge/SimpleWebAuthn-000000?style=for-the-badge)
-![OTPLib](https://img.shields.io/badge/OTPLib-000000?style=for-the-badge)
+![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
+![Shopify](https://img.shields.io/badge/Shopify-7AB55C?style=for-the-badge&logo=shopify&logoColor=white)
+![BigCommerce](https://img.shields.io/badge/BigCommerce-121118?style=for-the-badge&logo=bigcommerce&logoColor=white)
+![Twilio](https://img.shields.io/badge/Twilio-F22F46?style=for-the-badge&logo=twilio&logoColor=white)
+![Stripe](https://img.shields.io/badge/Stripe-626CD9?style=for-the-badge&logo=Stripe&logoColor=white)
+![Flutterwave](https://img.shields.io/badge/Flutterwave-FB9129?style=for-the-badge)
 ![Jumio](https://img.shields.io/badge/Jumio-00A453?style=for-the-badge)
 ![Trulioo](https://img.shields.io/badge/Trulioo-1CE8A8?style=for-the-badge&logoColor=black)
+![Ada CX](https://img.shields.io/badge/Ada%20CX-0A0B0C?style=for-the-badge)
+![Grafana Loki](https://img.shields.io/badge/Grafana%20Loki-F46800?style=for-the-badge&logo=grafana&logoColor=white)
+![Datadog](https://img.shields.io/badge/Datadog-632CA6?style=for-the-badge&logo=datadog&logoColor=white)
 
-#### Payments Processing & eCommerce
-![Stripe](https://img.shields.io/badge/Stripe-626CD9?style=for-the-badge&logo=Stripe&logoColor=white)
-![Paystack](https://img.shields.io/badge/Paystack-091E42?style=for-the-badge&logo=paystack&logoColor=white)
-![Flutterwave](https://img.shields.io/badge/Flutterwave-FB9129?style=for-the-badge)
-![Plaid](https://img.shields.io/badge/Plaid-111111?style=for-the-badge&logo=plaid&logoColor=white)
-![Shopify](https://img.shields.io/badge/Shopify-95BF47?style=for-the-badge&logo=shopify&logoColor=white)
-![BigCommerce](https://img.shields.io/badge/BigCommerce-121118?style=for-the-badge&logo=bigcommerce&logoColor=white)
-
-#### Databases & Storage
-![Prisma ORM](https://img.shields.io/badge/Prisma%20ORM-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
-![Snowflake](https://img.shields.io/badge/Snowflake-29B5E8?style=for-the-badge&logo=snowflake&logoColor=white)
-![Amazon S3](https://img.shields.io/badge/Amazon%20S3-569A31?style=for-the-badge&logo=amazons3&logoColor=white)
-![Amazon S3 Vectors](https://img.shields.io/badge/Amazon%20S3%20Vectors-569A31?style=for-the-badge&logo=amazons3&logoColor=white)
-
-#### Messaging, Queues & Data Pipelines
-![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white)
-![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white)
-![Amazon SQS](https://img.shields.io/badge/Amazon%20SQS-FF4F8B?style=for-the-badge&logo=amazonsqs&logoColor=white)
-![Amazon SNS](https://img.shields.io/badge/Amazon%20SNS-FF4F8B?style=for-the-badge&logo=amazonaws&logoColor=white)
-![Amazon EventBridge](https://img.shields.io/badge/Amazon%20EventBridge-FF4F8B?style=for-the-badge&logo=amazonaws&logoColor=white)
-![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-017CEE?style=for-the-badge&logo=apacheairflow&logoColor=white)
-
-#### Observability & Monitoring
-![Amazon CloudWatch](https://img.shields.io/badge/Amazon%20CloudWatch-FF4F8B?style=for-the-badge&logo=amazoncloudwatch&logoColor=white)
-![Dynatrace](https://img.shields.io/badge/Dynatrace-1496FF?style=for-the-badge&logo=dynatrace&logoColor=white)
-![Elastic](https://img.shields.io/badge/Elastic-005571?style=for-the-badge&logo=elastic&logoColor=white)
-![Splunk](https://img.shields.io/badge/Splunk-000000?style=for-the-badge&logo=splunk&logoColor=white)
-
-#### Integrations, Tools & Automations
-![Salesforce](https://img.shields.io/badge/Salesforce-00A1E0?style=for-the-badge&logo=salesforce&logoColor=white)
-![Atlassian](https://img.shields.io/badge/Atlassian-0052CC?style=for-the-badge&logo=atlassian&logoColor=white)
-![Notion](https://img.shields.io/badge/Notion-000000?style=for-the-badge&logo=notion&logoColor=white)
-![Airtable](https://img.shields.io/badge/Airtable-18BFFF?style=for-the-badge&logo=airtable&logoColor=white)
-![Zapier](https://img.shields.io/badge/Zapier-FF4A00?style=for-the-badge&logo=zapier&logoColor=white)
-![n8n](https://img.shields.io/badge/n8n-FF6D5A?style=for-the-badge&logo=n8n&logoColor=white)
-![OpenTable](https://img.shields.io/badge/OpenTable-DA3743?style=for-the-badge&logo=opentable&logoColor=white)
-![ButterflyMX](https://img.shields.io/badge/ButterflyMX-2475E8?style=for-the-badge)
-![QR Code](https://img.shields.io/badge/QR%20Code-000000?style=for-the-badge)
-
-#### Communications
-![Twilio](https://img.shields.io/badge/Twilio-F22F46?style=for-the-badge&logo=twilio&logoColor=white)
-![Mailchimp](https://img.shields.io/badge/Mailchimp-FFE01B?style=for-the-badge&logo=mailchimp&logoColor=black)
-![MailerLite](https://img.shields.io/badge/MailerLite-00A65F?style=for-the-badge&logo=mailerlite&logoColor=white)
-
-### 📡 MCP Server Integration
-![MCP SDK](https://img.shields.io/badge/@modelcontextprotocol/sdk-CB3837?style=for-the-badge&logo=npm&logoColor=white)
+### 📡 Cloud Licensing Control Plane & MCP Hosting
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
 ![Clerk](https://img.shields.io/badge/Clerk-6C47FF?style=for-the-badge&logo=clerk&logoColor=white)
 ![Zod](https://img.shields.io/badge/Zod-3E67B1?style=for-the-badge&logo=zod&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-![Render](https://img.shields.io/badge/Render-000000?style=for-the-badge&logo=render&logoColor=white)
 
+---
 
+## Troubleshooting Quick Reference
 
-## Monorepo Footnotes
-<p align='justify'>Ensure you are using <code>pnpm</code> as the package manager for this workspace.</p>
-
-#### Global install PNPM via NPM
-```bash
-npm install -g pnpm
-```
-
-#### Publishing PNPM Workflow
-<p align='justify'>To release updates to the NPM registry, authenticate and use PNPM workspace filters:</p>
-
-##### NPM Authenticate
-
-```bash
-npm login
-```
-
-##### Publish using PNPM Filters
-```bash
-pnpm --filter package1name publish --access public
-pnpm --filter package2name publish --access public
-```
-<p align='justify'>e.g.</p>
-
-```bash
-npm login
-pnpm --filter @emeraldemperaur/mito-ui publish --access public
-pnpm --filter @emeraldemperaur/mito-ui-mcp publish --access public
-```
-
-#### Init Husky
-```bash
-# Install Husky in tandem with lint-staged at the workspace root
-pnpm add -wD husky lint-staged
-
-# Initialize Husky at workspace root to create .husky folder and update package.json scripts
-pnpm exec husky init
-```
-<p align='justify'>Configure <code>pre-commit</code> hook in <code>.husky/pre-commit</code> to run lint-staged.</p>
-
-```bash
-pnpm exec lint-staged
-```
-
-#### Changset Versioning
-```bash
-# Monorepo Root
-pnpm add -wD @changesets/cli
-
-# Initialize the config folder
-pnpm exec changeset init
-
-# Generate the Changeset
-pnpm changeset
-```
-
-#### CLI NPM Package Publish
-```bash
-# Run build
-pnpm run build:all
-
-# Localhost Monorepo NPM Publish
-pnpm --filter @username/repo-name publish --access public --no-git-checks
-pnpm --filter @username/reponame publish --access public --no-git-checks
-```
+| Symptom | Cause | Resolution |
+| :--- | :--- | :--- |
+| `npm error E404 ... /mito-ui` | Ran unscoped `npx mito-ui` outside a project with `@emeraldemperaur/mito-ui` installed. | Run `npx @emeraldemperaur/mito-ui <command>` instead. |
+| `[dry-run] Would write ...` with no files created | `--dry-run` flag was included in the command. | Re-run without `--dry-run` to write files to disk. |
+| `HTTP 401 / 403` License rejected | License key was rotated or revoked in the dashboard. | Run `npx @emeraldemperaur/mito-ui login --key <NEW_KEY>` or update `MITO_UI_LICENSE_KEY`. |
+| `HTTP 429` Seat limit reached | All 3 workstation seats are currently bound. | Open `https://mito-ui.vercel.app/dashboard` and select **Rotate Key & Reset Seats**. |
+| `Non-interactive terminal detected` | `login` ran without `--key` in a headless CI environment. | Set `MITO_UI_LICENSE_KEY` as an environment variable or pass `--key <mk_...>`. |

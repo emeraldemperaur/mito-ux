@@ -1,0 +1,218 @@
+/* Prevent flex children & long unbroken URLs/package names from blowing out viewport width */
+.uic-page-container {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.uic-split-section {
+  min-width: 0;
+
+  .split-left {
+    min-width: 0;
+    @media (max-width: 900px) {
+      flex: 1 1 auto;
+    }
+  }
+
+  .split-right {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+.accordion-container,
+.accordion-item,
+.accordion-content-wrapper,
+.accordion-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.accordion-item .accordion-header {
+  gap: 16px;
+}
+
+.gs-prereq-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.gs-prereq-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #cccccc;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(8px);
+
+  i {
+    color: #888888;
+  }
+}
+
+.gs-section-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-family: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #888888;
+}
+
+.gs-bordered-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 120px;
+}
+
+.gs-pkg-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 28px;
+  padding: 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gs-pkg-btn {
+  padding: 7px 16px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: #888888;
+  font-family: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: #ededed;
+  }
+
+  &.active {
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.gs-accordion-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+
+  .accordion-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.gs-step-index {
+  font-family: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: #666666;
+  min-width: 24px;
+  flex-shrink: 0;
+}
+
+.accordion-content {
+  overflow-wrap: break-word;
+
+  code {
+    font-family: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85em;
+    color: #dedede;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 2px 6px;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .code-block {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    padding: 16px 52px 16px 16px; 
+
+    code {
+      display: block;
+      background: transparent;
+      padding: 0;
+      color: #7a73ff;
+      font-size: 0.875rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+  }
+}
+
+body.light-mode {
+  .gs-prereq-pill {
+    color: #333333;
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.1);
+
+    i {
+      color: #555555;
+    }
+  }
+
+  .gs-section-eyebrow {
+    color: #666666;
+  }
+
+  .gs-bordered-section {
+    border-top-color: rgba(0, 0, 0, 0.1);
+  }
+
+  .gs-pkg-switcher {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.09);
+  }
+
+  .gs-pkg-btn {
+    color: #555555;
+
+    &:hover {
+      color: #111111;
+    }
+
+    &.active {
+      background: #000000;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  .gs-step-index {
+    color: #777777;
+  }
+
+  .accordion-content {
+    code {
+      color: #222222;
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    .code-block code {
+      background: transparent;
+      color: #5E5CE6;
+    }
+  }
+}

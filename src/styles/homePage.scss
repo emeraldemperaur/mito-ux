@@ -1,10 +1,10 @@
 .maison-enterprise-layout {
-  background-color: #030305;
+  background-color: #000000;
   color: #ededed;
   font-family: 'Quicksand', -apple-system, sans-serif;
   min-height: 100vh;
   position: relative;
-  overflow-x: hidden; 
+  overflow-x: hidden;
 }
 
 .maison-bg-canvas {
@@ -13,20 +13,20 @@
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background-color: #030305;
+  background-color: #000000;
 }
 
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
   filter: blur(140px);
-  opacity: 0.45;
+  opacity: 0.35;
   animation: floatOrb 25s ease-in-out infinite alternate;
 }
 
-.orb-1 { width: 70vw; height: 70vh; background: #5E5CE6; top: -20%; left: -10%; animation-delay: 0s; }
-.orb-2 { width: 60vw; height: 60vh; background: #0A84FF; bottom: -20%; right: -10%; animation-delay: -7s; }
-.orb-3 { width: 50vw; height: 50vh; background: #BF5AF2; top: 30%; left: 40%; animation-delay: -14s; opacity: 0.25; }
+.orb-1 { width: 70vw; height: 70vh; background: #1c1c1e; top: -20%; left: -10%; animation-delay: 0s; }
+.orb-2 { width: 60vw; height: 60vh; background: #121214; bottom: -20%; right: -10%; animation-delay: -7s; }
+.orb-3 { width: 50vw; height: 50vh; background: #262629; top: 30%; left: 40%; animation-delay: -14s; opacity: 0.2; }
 
 @keyframes floatOrb {
   0% { transform: translate(0, 0) scale(1); }

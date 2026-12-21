@@ -8,11 +8,13 @@ import { NavLink } from 'react-router-dom';
 
 declare function pug(strings: TemplateStringsArray, ...args: any[]): any;
 
-const CodexFooter = () => {
+const CodexFooter = ({ darkMode = false }: { darkMode?: boolean }) => {
+  // @ts-expect-error -- used inside pug template after babel-plugin-transform-react-pug
+  const footerClass = darkMode ? 'footer footer-dark-mode' : 'footer';
 
   return pug`
     .div
-      .footer
+      div(className=footerClass)
         .bubbles
           - const bubbles = Array.from({ length: 128 })
           each _, i in bubbles
