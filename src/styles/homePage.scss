@@ -61,6 +61,11 @@
 
 .content-layer { position: relative; z-index: 10; }
 .hero-section, .features-section, .agentic-footer-section { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.hero-section {
+  @media (max-width: 767px) {
+    padding-top: 110px;
+  }
+}
 .features-section { display: flex; flex-direction: column; gap: 120px; padding-bottom: 120px; }
 
 .display-heading {

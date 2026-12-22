@@ -4,9 +4,35 @@ import '../styles/main.scss';
 import '../styles/homePage.scss'; 
 import '../styles/learnMore.scss';
 
+const GENERATED_CODE = `import React from 'react';
+import { Container, Row, Column } from '@mito/layout';
+import { DataGrid } from '@mito/data';
+import { BottomModal } from '@mito/modals';
+
+export const GeneratedView = () => {
+  return (
+    <Container variant="neumorphic">
+      <Row>
+        <Column span={12}>
+          <h2>Enterprise Interface</h2>
+          <DataGrid 
+            columns={['ID', 'Status', 'Metrics']} 
+            data={mockData} 
+          />
+        </Column>
+      </Row>
+      <BottomModal 
+        id="action-modal" 
+        positiveAction="Confirm"
+      />
+    </Container>
+  );
+};`;
+
 const LearnMore = () => {
     const [prompt, setPrompt] = useState('');
     const [appState, setAppState] = useState<'idle' | 'generating' | 'generated'>('idle');
+    const [copied, setCopied] = useState(false);
 
     const presetPrompts = [
         "Generate a responsive SaaS billing dashboard with a dark mode toggle and a Stripe payment modal.",
@@ -29,6 +55,12 @@ const LearnMore = () => {
         setTimeout(() => {
             setAppState('generated');
         }, 2500);
+    };
+
+    const handleCopyCode = () => {
+        navigator.clipboard?.writeText(GENERATED_CODE);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
     };
 
     return(
@@ -60,7 +92,8 @@ const LearnMore = () => {
                         <div className="preset-prompts">
                             {presetPrompts.map((preset, idx) => (
                                 <button 
-                                    key={idx} 
+                                    key={idx}
+                                    type="button"
                                     className={`preset-pill ${prompt === preset ? 'active' : ''}`}
                                     onClick={() => handlePresetClick(preset)}
                                     disabled={appState === 'generating'}
@@ -89,7 +122,7 @@ const LearnMore = () => {
                                     <button type="button" className="icon-btn" title="Attach Context" disabled><i className="fa-solid fa-paperclip"></i></button>
                                     <button type="button" className="icon-btn" title="Inject Web Link" disabled><i className="fa-solid fa-globe"></i></button>
                                 </div>
-                                <button type="submit" className="submit-btn" disabled={!prompt.trim() || appState === 'generating'}>
+                                <button type="submit" className="submit-btn" disabled={!prompt.trim() || appState === 'generating'} aria-label="Generate UI">
                                     {appState === 'generating' ? <i className="fa-solid fa-circle-notch fa-spin"></i> : <i className="fa-solid fa-arrow-up"></i>}
                                 </button>
                             </div>
@@ -111,36 +144,23 @@ const LearnMore = () => {
                             <div className="pane code-pane">
                                 <div className="pane-header">
                                     <span className="file-name"><i className="fa-brands fa-react"></i> GeneratedComponent.tsx</span>
-                                    <button className="copy-btn"><i className="fa-regular fa-copy"></i></button>
+                                    <button
+                                        type="button"
+                                        className="copy-btn"
+                                        onClick={handleCopyCode}
+                                        title="Copy generated code"
+                                        aria-label="Copy generated code"
+                                    >
+                                        {copied ? (
+                                            <i className="fa-solid fa-check" style={{ color: '#27c93f' }}></i>
+                                        ) : (
+                                            <i className="fa-regular fa-copy"></i>
+                                        )}
+                                    </button>
                                 </div>
                                 <div className="pane-content code-content">
                                     <pre>
-                                        <code>
-{`import React from 'react';
-import { Container, Row, Column } from '@mito/layout';
-import { DataGrid } from '@mito/data';
-import { BottomModal } from '@mito/modals';
-
-export const GeneratedView = () => {
-  return (
-    <Container variant="neumorphic">
-      <Row>
-        <Column span={12}>
-          <h2>Enterprise Interface</h2>
-          <DataGrid 
-            columns={['ID', 'Status', 'Metrics']} 
-            data={mockData} 
-          />
-        </Column>
-      </Row>
-      <BottomModal 
-        id="action-modal" 
-        positiveAction="Confirm"
-      />
-    </Container>
-  );
-};`}
-                                        </code>
+                                        <code>{GENERATED_CODE}</code>
                                     </pre>
                                 </div>
                             </div>

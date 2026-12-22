@@ -1,10 +1,15 @@
 .cta-container {
   display: flex;
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   
   .cta-card-surface {
     display: flex;
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
     background: rgba(20, 20, 20, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.05);
     border-radius: 24px;
@@ -26,6 +31,12 @@
     }
   }
 
+  @media (max-width: 600px) {
+    .cta-card-surface {
+      padding: 24px 20px;
+    }
+  }
+
   &.reverse-layout .cta-card-surface {
     flex-direction: row-reverse;
     
@@ -37,9 +48,17 @@
 
 .cta-column {
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
+
+  @media (max-width: 900px) {
+    width: 100%;
+    flex: none;
+  }
 
   &.text-column {
     padding: 0 40px;
@@ -53,9 +72,21 @@
   }
 }
 
+.cta-component-wrapper {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+}
+
 .cta-badge {
   display: inline-block;
   align-self: flex-start;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
   padding: 6px 12px;
   border-radius: 100px;
   font-size: 0.75rem;
@@ -113,7 +144,6 @@
   }
 }
 
-
 .cta-actions {
   button, a, div[role="button"] {
     background: transparent !important;
@@ -133,7 +163,6 @@
     }
   }
 }
-
 
 body.light-mode {
   .cta-actions {

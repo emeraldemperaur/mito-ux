@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import React, { useMemo } from 'react';
 import '../styles/codexFooter.scss';
 import { getCopyrightYear } from '../utils/chronometer';
 import devLogoWhite from '../assets/me-dev-logo-white.png';
@@ -9,21 +10,37 @@ import { NavLink } from 'react-router-dom';
 declare function pug(strings: TemplateStringsArray, ...args: any[]): any;
 
 const CodexFooter = ({ darkMode = false }: { darkMode?: boolean }) => {
-  // @ts-expect-error -- used inside pug template after babel-plugin-transform-react-pug
   const footerClass = darkMode ? 'footer footer-dark-mode' : 'footer';
+  const imgStyle = { width: '80px', height: '80px' };
+
+  const bubbleStyles = useMemo(
+    () =>
+      Array.from({ length: 128 }, () => {
+        const size = (2 + Math.random() * 4).toFixed(2);
+        const distance = (6 + Math.random() * 4).toFixed(2);
+        const position = (-5 + Math.random() * 110).toFixed(2);
+        const time = (2 + Math.random() * 2).toFixed(2);
+        const delay = (-1 * (2 + Math.random() * 2)).toFixed(2);
+        return {
+          '--size': `${size}rem`,
+          '--distance': `${distance}rem`,
+          '--position': `${position}%`,
+          '--time': `${time}s`,
+          '--delay': `${delay}s`,
+        } as React.CSSProperties;
+      }),
+    []
+  );
+
+  void footerClass;
+  void bubbleStyles;
+  void imgStyle;
 
   return pug`
     .div
       div(className=footerClass)
         .bubbles
-          - const bubbles = Array.from({ length: 128 })
-          each _, i in bubbles
-            - const size = 2 + Math.random() * 4
-            - const distance = 6 + Math.random() * 4
-            - const position = -5 + Math.random() * 110
-            - const time = 2 + Math.random() * 2
-            - const delay = -1 * (2 + Math.random() * 2)
-            - const s = { '--size': size + 'rem', '--distance': distance + 'rem', '--position': position + '%', '--time': time + 's', '--delay': delay + 's' }
+          each s, i in bubbleStyles
             .bubble(key=i style=s)
         .content
           div(style={fontFamily: 'Mozilla Headline', fontWeight: 500, letterSpacing: '0.13em'})
@@ -54,17 +71,16 @@ const CodexFooter = ({ darkMode = false }: { darkMode?: boolean }) => {
               a(href="https://x.ai/bot" target="_blank" style={fontWeight: '300 !important'}) Grokbot
               a(href="https://www.claude.ai/" target="_blank" style={fontWeight: '300 !important'}) Claude
           div.footer-branding
-            - const imgStyle = { width: '80px', height: '80px' }
             p(style={fontFamily: 'Quicksand', fontWeight: 500, letterSpacing: '0.13em', marginBottom: '6px' }) ©${getCopyrightYear()} BUILD BY
-            a(href="https://www.mekaegwim.ca/" target="_blank" rel="noopener noreferrer"): img(
-              src=${devLogoWhite}
-              target="_blank"
-              rel="noreferrer"
-              style=imgStyle)
-            
-      svg(style={ position: 'fixed', top: '100vh' })
+            a(href="https://www.mekaegwim.ca/" target="_blank" rel="noopener noreferrer")
+              img(
+                src=${devLogoWhite}
+                alt="Developer emblem"
+                style=imgStyle
+              )
+      svg(aria-hidden="true" style={ position: 'fixed', top: '100vh', width: 0, height: 0, pointerEvents: 'none' })
         defs
-          filter#blob
+          filter#blob(colorInterpolationFilters="sRGB")
             feGaussianBlur(in="SourceGraphic" stdDeviation="10" result="blur")
             feColorMatrix(
               in="blur"
@@ -72,7 +88,15 @@ const CodexFooter = ({ darkMode = false }: { darkMode?: boolean }) => {
               values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
               result="blob"
             )
+          filter#blob-mobile(colorInterpolationFilters="sRGB")
+            feGaussianBlur(in="SourceGraphic" stdDeviation="7.5" result="blur")
+            feColorMatrix(
+              in="blur"
+              type="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 17 -7"
+              result="blob"
+            )
   `;
-}
+};
 
 export default CodexFooter;

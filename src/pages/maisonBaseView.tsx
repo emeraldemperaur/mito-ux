@@ -69,7 +69,7 @@ const MaisonBase = ({ darkMode }: { darkMode: boolean }) => {
                 <CallToAction 
                   version={1} component={<MitoCliTerminal chassis={darkMode ? "obsidian" : "silver"} viewportHeight={320} />}heading='CLI & Model Context Protocol (Agentic) Server' subheading='Supercharge Your Agents with Mito CLI & MCP' 
                   content='Eliminate LLM hallucinations and accelerate development. Mito MCP server streams strict, strongly typed architectural blueprints directly into your IDE, empowering autonomous agents to generate secure user interfaces and zero-trust infrastructure on demand.'
-                  routePath='mito-mcp' buttonText='Connect Your IDE' buttonVersion={1}
+                  routePath='getting-started' buttonText='Connect Your IDE' buttonVersion={1}
                 />
                 
                 <CallToAction 

@@ -1,14 +1,27 @@
 .docs-page-container {
+  width: 100%;
   max-width: 1400px; 
   margin: 0 auto;
   padding: 100px 24px 160px 24px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 64px;
+
+  @media (max-width: 900px) {
+    padding: 96px 12px 120px 12px;
+    gap: 44px;
+  }
+
+  @media (max-width: 600px) {
+    padding: 88px 0 96px 0;
+    gap: 32px;
+  }
 }
 
 .docs-hero-section {
   text-align: center;
+  padding: 0 12px;
   
   .docs-lead-text {
     font-size: 1.25rem;
@@ -17,12 +30,17 @@
     margin: 24px auto 0 auto;
     font-weight: 400;
     max-width: 800px;
+
+    @media (max-width: 600px) {
+      font-size: 1.05rem;
+      margin-top: 16px;
+    }
   }
 }
 
-
 .docs-embed-section {
   width: 100%;
+  min-width: 0;
   display: flex;
   justify-content: center;
   animation: fadeIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -35,6 +53,9 @@
 
 .embed-window {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   background: rgba(10, 10, 12, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
@@ -51,21 +72,29 @@
   }
 
   .window-header {
-    height: 48px;
+    min-height: 48px;
+    flex-shrink: 0;
     background: rgba(255, 255, 255, 0.03);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     padding: 0 20px;
+    box-sizing: border-box;
 
     .window-controls {
       display: flex;
+      align-items: center;
       gap: 8px;
-      width: 120px; 
+      width: 120px;
+      flex-shrink: 0;
 
       .dot {
-        width: 12px; height: 12px; border-radius: 50%;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        flex-shrink: 0;
         &.r { background: #ff5f56; }
         &.y { background: #ffbd2e; }
         &.g { background: #27c93f; }
@@ -78,41 +107,124 @@
       color: #888888;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
+      min-width: 0;
+      flex: 1;
+
+      i {
+        flex-shrink: 0;
+      }
+
+      .window-title-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
 
     .window-actions {
       display: flex;
       justify-content: flex-end;
       width: 120px;
+      flex-shrink: 0;
 
       .external-link {
         font-size: 0.8rem;
         color: #888888;
         text-decoration: none;
         transition: color 0.2s ease;
-        display: flex;
+        display: inline-flex;
         align-items: center;
         gap: 6px;
+        white-space: nowrap;
+
+        .external-link-label-short {
+          display: none;
+        }
 
         &:hover {
           color: #ffffff;
         }
       }
     }
+
+    @media (max-width: 640px) {
+      padding: 0 12px;
+      gap: 8px;
+
+      .window-controls {
+        width: auto;
+        gap: 6px;
+
+        .dot {
+          width: 10px;
+          height: 10px;
+        }
+      }
+
+      .window-title {
+        font-size: 0.75rem;
+        gap: 6px;
+      }
+
+      .window-actions {
+        width: auto;
+
+        .external-link {
+          font-size: 0.75rem;
+          padding: 4px 8px;
+          border-radius: 6px;
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+
+          .external-link-label {
+            display: none;
+          }
+
+          .external-link-label-short {
+            display: inline;
+          }
+        }
+      }
+    }
+
+    @media (max-width: 380px) {
+      .window-title i {
+        display: none;
+      }
+    }
   }
 
   .embed-content {
-    flex: 1;
+    position: relative;
+    flex: none;
     width: 100%;
-    min-height: 85vh; 
+    min-width: 0;
+    height: 88vh;
+    min-height: 680px;
     background: transparent;
 
+    @media (max-width: 1024px) {
+      height: 82dvh;
+      min-height: 560px;
+    }
+
+    @media (max-width: 640px) {
+      height: 78dvh;
+      min-height: 500px;
+    }
+
+    .chromatic-embed-root,
     iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+      border: none !important;
+      display: block !important;
     }
   }
 }
@@ -139,6 +251,11 @@ body.light-mode {
       .window-actions .external-link {
         color: #555555;
         &:hover { color: #111111; }
+
+        @media (max-width: 640px) {
+          background: rgba(0, 0, 0, 0.04);
+          border-color: rgba(0, 0, 0, 0.1);
+        }
       }
     }
   }

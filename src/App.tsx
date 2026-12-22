@@ -24,6 +24,7 @@ import InfoComponents from "./pages/infoComponentView";
 import ScrollToTop from "./components/ScrollToTop";
 import { useTargetedInspectDeterrent } from "./hooks/useDisableInspect";
 import NotFound from "./pages/NotFound";
+import rawFaviconSvg from "./assets/icon.svg?raw";
 
 function App() {
   const [isDarkMode, setIsDarkMode] = useState(true);
@@ -37,6 +38,29 @@ function App() {
       document.body.classList.add('light-mode');
     }
   }, [isDarkMode]);
+
+  useEffect(() => {
+  if (isDarkMode) {
+    document.body.classList.remove('light-mode');
+  } else {
+    document.body.classList.add('light-mode');
+  }
+
+  const fillColor = isDarkMode ? '#ffffff' : '#000000';
+  const tintedSvg = rawFaviconSvg.replace(
+    /<svg([^>]*)>/i,
+    `<svg$1><style>* { fill: ${fillColor} !important; }</style>`
+  );
+
+  let link = document.querySelector<HTMLLinkElement>("link[rel~='icon']");
+  if (!link) {
+    link = document.createElement('link');
+    link.rel = 'icon';
+    document.head.appendChild(link);
+  }
+  link.type = 'image/svg+xml';
+  link.href = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(tintedSvg)}`;
+}, [isDarkMode]);
 
   const toggleTheme = () => setIsDarkMode(!isDarkMode);
 

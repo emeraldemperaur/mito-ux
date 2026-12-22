@@ -23,10 +23,9 @@ const Documentation = () => {
     }, []);
 
     const storybookBaseUrl = "https://prometheus--6a657230d0c8812ee04774fc.chromatic.com/";
-    
     const themedUrl = `${storybookBaseUrl}?theme=${isDarkMode ? 'dark' : 'light'}`;
 
-    return(
+    return (
         <main className="maison-enterprise-layout">
             
             <div className="maison-bg-canvas">
@@ -52,13 +51,14 @@ const Documentation = () => {
                     <div className="embed-window">
                         
                         <div className="window-header">
-                            <div className="window-controls">
+                            <div className="window-controls" aria-hidden="true">
                                 <span className="dot r"></span>
                                 <span className="dot y"></span>
                                 <span className="dot g"></span>
                             </div>
                             <div className="window-title">
-                                <i className="fa-solid fa-book-open"></i> mito-storybook-client
+                                <i className="fa-solid fa-book-open"></i>
+                                <span className="window-title-text">mito-storybook-client</span>
                             </div>
                             <div className="window-actions">
                                 <a 
@@ -68,13 +68,15 @@ const Documentation = () => {
                                     className="external-link" 
                                     title="Open Storybook in new tab"
                                 >
-                                    Open Externally <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                                    <span className="external-link-label">Open Externally</span>
+                                    <span className="external-link-label-short">Open</span>
+                                    <i className="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             </div>
                         </div>
 
                         <div className="embed-content">
-                            <ChromaticEmbed src={themedUrl} />
+                            <ChromaticEmbed src={themedUrl} height="100%" />
                         </div>
                         
                     </div>
@@ -82,7 +84,7 @@ const Documentation = () => {
 
             </div>
         </main>
-    )
-}
+    );
+};
 
 export default Documentation;

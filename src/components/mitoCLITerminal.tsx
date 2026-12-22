@@ -377,7 +377,6 @@ export function MitoCliTerminal({
     });
   }, [activeScenario.steps.length, scrollToBottom]);
 
-  // Respect prefers-reduced-motion on initial mount
   useEffect(() => {
     if (
       typeof window !== "undefined" &&
@@ -388,7 +387,6 @@ export function MitoCliTerminal({
     }
   }, [completeInstantly]);
 
-  // Typewriter & command-execution state machine
   useEffect(() => {
     if (!isPlaying || isMinimized || isClosedState || isFinished) return;
 
@@ -426,7 +424,6 @@ export function MitoCliTerminal({
     typingSpeedMs,
   ]);
 
-  // Smoothly track active command & output whenever new lines appear, without interrupting in-flight scroll
   useEffect(() => {
     const el = viewportRef.current;
     if (!el || userScrolledUpRef.current) return;
@@ -441,7 +438,6 @@ export function MitoCliTerminal({
     }
   }, [completedCount, isProcessingCommand, scrollToBottom, typedChars]);
 
-  // Ensure step transitions always bring the active prompt smoothly into view
   useEffect(() => {
     if (userScrolledUpRef.current) return;
     if (completedCount > 0 || isProcessingCommand) {
@@ -449,7 +445,6 @@ export function MitoCliTerminal({
     }
   }, [completedCount, isProcessingCommand, scrollToBottom]);
 
-  // Allow user to inspect earlier lines with wheel/trackpad without fighting auto-scroll
   const handleViewportWheel = useCallback((e: React.WheelEvent<HTMLDivElement>) => {
     const el = e.currentTarget;
     if (e.deltaY < 0) {
@@ -477,7 +472,6 @@ export function MitoCliTerminal({
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Clipboard blocked in non-HTTPS iframe
     }
   }, [activeScenario]);
 
@@ -501,6 +495,7 @@ export function MitoCliTerminal({
 
           .mito-term-wrapper {
             width: 100%;
+            min-width: 0;
             max-width: 880px;
             margin: 1.5rem auto;
             font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -515,6 +510,10 @@ export function MitoCliTerminal({
           /* SKEUOMORPHIC MACHINED CHASSIS (SILVER & OBSIDIAN)    */
           /* ---------------------------------------------------- */
           .mito-term-chassis {
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            overflow: hidden;
             border-radius: 20px;
             padding: 0.75rem 0.85rem 0.85rem;
             display: flex;
@@ -565,6 +564,8 @@ export function MitoCliTerminal({
           /* MACOS STYLE HEADER (x, _, fullscreen)                */
           /* ---------------------------------------------------- */
           .mito-term-header {
+            width: 100%;
+            min-width: 0;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -651,6 +652,7 @@ export function MitoCliTerminal({
             gap: 0.55rem;
             flex-wrap: wrap;
             justify-content: center;
+            min-width: 0;
           }
 
           .mito-term-title {
@@ -748,6 +750,9 @@ export function MitoCliTerminal({
           /* RECESSED SCENARIO TAB WELL                           */
           /* ---------------------------------------------------- */
           .mito-term-tabbar {
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -775,6 +780,8 @@ export function MitoCliTerminal({
             align-items: center;
             gap: 0.28rem;
             flex-wrap: wrap;
+            min-width: 0;
+            max-width: 100%;
           }
 
           .mito-term-tab {
@@ -825,6 +832,9 @@ export function MitoCliTerminal({
           /* LOCKED-HEIGHT CONSOLE VIEWPORT & MACOS SCROLLBAR     */
           /* ---------------------------------------------------- */
           .mito-term-viewport {
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
             position: relative;
             height: var(--mito-term-viewport-h, 350px);
             flex-shrink: 0;
@@ -963,6 +973,8 @@ export function MitoCliTerminal({
           .mito-term-cmd-text {
             color: #f8fafc;
             flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
           }
 
           /* Syntax Tokens */
@@ -979,6 +991,8 @@ export function MitoCliTerminal({
             display: flex;
             flex-direction: column;
             gap: 0.12rem;
+            min-width: 0;
+            overflow-wrap: anywhere;
           }
 
           .mito-term-out-success { color: #34d399; }
@@ -1016,6 +1030,8 @@ export function MitoCliTerminal({
 
           /* Footer Status Strip */
           .mito-term-statusbar {
+            width: 100%;
+            min-width: 0;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -1027,16 +1043,96 @@ export function MitoCliTerminal({
           }
 
           @media (max-width: 640px) {
+            .mito-term-wrapper {
+              margin: 0.5rem auto;
+              max-width: 100%;
+            }
+
+            .mito-term-chassis {
+              border-radius: 16px;
+              padding: 0.6rem;
+              gap: 0.5rem;
+            }
+
             .mito-term-header {
               flex-wrap: wrap;
+              gap: 0.45rem;
+              padding: 0.1rem 0.15rem;
             }
+
             .mito-term-title {
               display: none;
             }
+
+            .mito-term-seat-badge {
+              font-size: 0.62rem;
+              padding: 0.16rem 0.45rem;
+            }
+
+            .mito-term-tactile-btn {
+              min-width: auto;
+              padding: 0.26rem 0.52rem;
+              font-size: 0.68rem;
+            }
+
+            .mito-term-tabbar {
+              flex-direction: column;
+              flex-wrap: nowrap;
+              align-items: stretch;
+              gap: 0.4rem;
+              padding: 0.3rem;
+            }
+
+            .mito-term-tabs {
+              width: 100%;
+              flex-wrap: nowrap;
+              overflow-x: auto;
+              -webkit-overflow-scrolling: touch;
+              scrollbar-width: none;
+              padding-bottom: 2px;
+            }
+
+            .mito-term-tabs::-webkit-scrollbar {
+              display: none !important;
+              width: 0 !important;
+              height: 0 !important;
+            }
+
+            .mito-term-tab {
+              flex-shrink: 0;
+              white-space: nowrap;
+              font-size: 0.7rem;
+              padding: 0.3rem 0.6rem;
+            }
+
+            .mito-term-playback-controls {
+              width: 100%;
+              min-width: 0;
+              justify-content: flex-end;
+              padding-right: 0;
+            }
+
             .mito-term-viewport {
-              height: 310px;
-              font-size: 0.74rem;
-              padding: 0.85rem 0.75rem 1rem 0.9rem;
+              height: 300px;
+              font-size: 0.72rem;
+              line-height: 1.55;
+              padding: 0.8rem 0.65rem 0.95rem 0.8rem;
+              -webkit-overflow-scrolling: touch;
+            }
+
+            .mito-term-viewport::-webkit-scrollbar {
+              width: 10px;
+            }
+
+            .mito-term-cwd {
+              display: none;
+            }
+
+            .mito-term-statusbar {
+              flex-wrap: wrap;
+              gap: 0.25rem 0.75rem;
+              font-size: 0.64rem;
+              padding: 0 0.2rem;
             }
           }
         `,
@@ -1044,7 +1140,6 @@ export function MitoCliTerminal({
       />
 
       <section className="mito-term-chassis" aria-label="Mito UI Pro CLI Interactive Terminal Simulation">
-        {/* macOS Header Bar with x, _, fullscreen buttons */}
         <header className="mito-term-header">
           <div className="mito-term-window-controls" role="group" aria-label="Terminal window controls">
             <button
@@ -1105,7 +1200,6 @@ export function MitoCliTerminal({
           </div>
         </header>
 
-        {/* Scenario Switcher & Playback Controls (hidden when minimized) */}
         {!isMinimized && (
           <>
             <div className="mito-term-tabbar">
@@ -1166,7 +1260,6 @@ export function MitoCliTerminal({
               </div>
             </div>
 
-            {/* Locked-Height Recessed Obsidian Console Screen */}
             <div
               className="mito-term-viewport"
               ref={viewportRef}
@@ -1212,7 +1305,6 @@ export function MitoCliTerminal({
                     </div>
                   ))}
 
-                  {/* Currently typing / executing command */}
                   {currentStep && (
                     <div className="mito-term-step-block">
                       {currentStep.comment && (

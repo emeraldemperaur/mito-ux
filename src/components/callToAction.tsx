@@ -48,7 +48,13 @@ const CallToAction = ({
             {component ? (
                 <div
                     className="cta-component-wrapper"
-                    style={{ width: '100%', display: 'flex', justifyContent: 'center' }}
+                    style={{
+                        width: '100%',
+                        minWidth: 0,
+                        maxWidth: '100%',
+                        display: 'flex',
+                        justifyContent: 'center',
+                    }}
                 >
                     {component}
                 </div>

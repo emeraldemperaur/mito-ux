@@ -68,8 +68,8 @@ const MitoMCP = () => {
                     <div className="pricing-card-surface">
                         <div className="pricing-header">
                             <span className="pricing-badge">Commercial License</span>
-                            <h2>Mito MCP Enterprise Key</h2>
-                            <p>Unlock unrestricted access to the Mito MCP server binary, premium templates, and future transport mode updates.</p>
+                            <h2>Mito UI Enterprise Key</h2>
+                            <p>Unlock unrestricted access to the Mito UI MCP server binary, premium templates, and future transport mode updates.</p>
                         </div>
                         <div className="pricing-cost">
                             <span className="currency">$</span>
@@ -79,8 +79,8 @@ const MitoMCP = () => {
                         <p className="pricing-terms">One-time payment. Lifetime access.</p>
                         
                         <div className="pricing-action">
-                            <a href="https://your-subscription-portal-url.com" target="_blank" rel="noopener noreferrer" className="btn-primary buy-btn" style={{ fontFamily: 'Quicksand' }}>
-                                Buy MCP License Key <i className="fa-solid fa-arrow-up-right-from-square" style={{marginLeft: '8px', fontSize: '0.85em'}}></i>
+                            <a href="https://mito-ui.vercel.app/" target="_blank" rel="noopener noreferrer" className="btn-primary buy-btn" style={{ fontFamily: 'Quicksand' }}>
+                                Buy Mito UI License Key <i className="fa-solid fa-arrow-up-right-from-square" style={{marginLeft: '8px', fontSize: '0.85em'}}></i>
                             </a>
                         </div>
                     </div>
