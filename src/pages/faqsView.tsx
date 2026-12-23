@@ -175,7 +175,7 @@ const FAQs = ({ darkMode: _darkMode }: { darkMode?: boolean }) => {
                         </p>
                         <CodeBlock
                             id="faq-provider"
-                            code={`import { GlobalUIProvider, Card, CardHeader, CardTitle, CardBody } from '@emeraldemperaur/mito-ui';\n\nexport function AppShell() {\n  return (\n    <GlobalUIProvider defaultDarkMode={true} themeColors={{ light: '#2563eb', dark: '#38bdf8' }}>\n      <Card design="skeuomorphic" trueGlass tactile>\n        <CardHeader><CardTitle>Telemetry Node</CardTitle></CardHeader>\n        <CardBody>Ready for streaming payloads.</CardBody>\n      </Card>\n    </GlobalUIProvider>\n  );\n}`}
+                            code={`import { GlobalUIProvider, Card, CardHeader, CardTitle, CardBody } from '@emeraldemperaur/mito-ui';\n\nexport function AppShell() {\n  return (\n    <GlobalUIProvider themeColors={{ light: '#2563eb', dark: '#38bdf8' }}>\n      <Card design="skeuomorphic" trueGlass tactile>\n        <CardHeader><CardTitle>Telemetry Node</CardTitle></CardHeader>\n        <CardBody>Ready for streaming payloads.</CardBody>\n      </Card>\n    </GlobalUIProvider>\n  );\n}`}
                             copiedId={copiedId}
                             onCopy={handleCopy}
                         />

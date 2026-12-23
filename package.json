@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@emeraldemperaur/mito-ui": "^2.1.6",
     "@radix-ui/themes": "^3.2.1",
     "@types/pug": "^2.0.10",
     "babel-plugin-transform-react-pug": "^7.0.1",
@@ -19,6 +20,7 @@
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-router-dom": "^7.9.1",
+    "react-syntax-highlighter": "^16.1.2",
     "vite-plugin-pug": "^0.4.1"
   },
   "devDependencies": {
@@ -26,6 +28,7 @@
     "@types/luxon": "^3.7.1",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
+    "@types/react-syntax-highlighter": "^15.5.13",
     "@vitejs/plugin-react": "^5.0.0",
     "eslint": "^9.33.0",
     "eslint-plugin-react-hooks": "^5.2.0",

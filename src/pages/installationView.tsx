@@ -89,7 +89,6 @@ const GettingStarted = ({ darkMode: _darkMode }: { darkMode?: boolean }) => {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <GlobalUIProvider
-      defaultDarkMode={true}
       themeColors={{ light: '#2563eb', dark: '#38bdf8' }}
     >
       {children}
