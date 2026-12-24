@@ -1,14 +1,15 @@
 /* ==========================================================================
-   CONTROLS & VECTORSIGMA ENTERPRISE SHOWCASE (STORYBOOK PROPORTION PARITY)
+   CONTROLS & VECTORSIGMA ENTERPRISE SHOWCASE (DARK & LIGHT CALIBRATED)
    ========================================================================== */
 
 .controls-page-wrapper {
   --ctrl-band-alt: #0b0e16;
   --ctrl-band-base: #111623;
-  --ctrl-card-bg: rgba(20, 25, 37, 0.88);
+  --ctrl-card-bg: rgba(20, 25, 37, 0.9);
   --ctrl-card-border: rgba(255, 255, 255, 0.09);
-  --ctrl-stage-bg: #181e2c;
-  --ctrl-stage-3d-bg: #1c2232;
+  --ctrl-stage-flat-bg: #161b28;
+  --ctrl-stage-skeuo-bg: #181e2c;
+  --ctrl-stage-neu-bg: #1b2130;
   --ctrl-stage-border: rgba(255, 255, 255, 0.09);
   --ctrl-heading: #f8fafc;
   --ctrl-text: #cbd5e1;
@@ -19,13 +20,12 @@
   width: 100%;
   overflow-x: hidden;
 
-  /* Neutralize TextAreaInput's unscoped .mito-input-field min-height & resize
-     leak + host global input/button styles across all grid cells AND VectorSigma */
+  /* Isolate Mito UI inputs from TextAreaInput min-height bleed & host .left/.right/button rules */
   .mito-input-wrapper {
     input.mito-input-field,
-    div.mito-input-field,
+    div.mito-input-field:not(.is-code-wrapper),
     button.mito-input-field,
-    .mito-input-field:not(textarea) {
+    .mito-input-field:not(textarea):not(.is-code-wrapper) {
       min-height: 0 !important;
       height: auto !important;
       margin: 0 !important;
@@ -50,7 +50,7 @@
     }
 
     textarea.mito-input-field {
-      min-height: 68px !important;
+      min-height: 72px !important;
       height: auto !important;
       margin: 0 !important;
       padding-top: 10px !important;
@@ -62,15 +62,38 @@
       resize: vertical;
     }
 
-    /* Prevent global button { width: 100% } from shifting PasswordInput eye toggle */
-    .mito-input-base > button,
-    .mito-input-icon,
-    button.mito-input-icon {
+    .mito-input-icon.left {
+      left: 12px !important;
+      right: auto !important;
+      width: auto !important;
+      min-width: 0 !important;
+      height: auto !important;
+      margin: 0 !important;
+      flex: 0 0 auto !important;
+    }
+
+    .mito-input-icon.right {
+      right: 10px !important;
+      left: auto !important;
+      width: auto !important;
+      min-width: 0 !important;
+      height: auto !important;
+      margin: 0 !important;
+      flex: 0 0 auto !important;
+    }
+
+    .mito-input-material .mito-input-icon.left {
+      left: 4px !important;
+    }
+
+    .mito-input-material .mito-input-icon.right {
+      right: 4px !important;
+    }
+
+    .mito-input-base button {
       width: auto !important;
       min-width: 0 !important;
       max-width: none !important;
-      height: auto !important;
-      min-height: 0 !important;
       margin: 0 !important;
     }
   }
@@ -81,8 +104,9 @@ body.light-mode .controls-page-wrapper {
   --ctrl-band-base: #f5f8fc;
   --ctrl-card-bg: #ffffff;
   --ctrl-card-border: rgba(15, 23, 42, 0.1);
-  --ctrl-stage-bg: #f8fafc;
-  --ctrl-stage-3d-bg: #e0e5ec;
+  --ctrl-stage-flat-bg: #f8fafc;
+  --ctrl-stage-skeuo-bg: #e4e9f1;
+  --ctrl-stage-neu-bg: #e0e5ec;
   --ctrl-stage-border: rgba(15, 23, 42, 0.1);
   --ctrl-heading: #0f172a;
   --ctrl-text: #334155;
@@ -594,12 +618,13 @@ body.light-mode .ctrl-neu-card {
   min-height: 2.45em;
 }
 
+/* Variant-matched stage wells so Vinci ambient luminance matches 1:1 */
 .ctrl-stage-well {
   position: relative;
-  min-height: 112px;
+  min-height: 116px;
   padding: 16px 14px;
   border-radius: 14px;
-  background-color: var(--ctrl-stage-bg);
+  background-color: var(--ctrl-stage-flat-bg);
   border: 1px solid var(--ctrl-stage-border);
   color: var(--ctrl-heading);
   display: flex;
@@ -608,8 +633,12 @@ body.light-mode .ctrl-neu-card {
   justify-content: center;
   overflow: visible;
 
-  &.is-3d-surface {
-    background-color: var(--ctrl-stage-3d-bg);
+  &.stage-skeuomorphic {
+    background-color: var(--ctrl-stage-skeuo-bg);
+  }
+
+  &.stage-neumorphic {
+    background-color: var(--ctrl-stage-neu-bg);
   }
 
   &.center-stage {
@@ -633,6 +662,18 @@ body.light-mode .ctrl-neu-card {
     > * {
       width: auto;
     }
+  }
+}
+
+.ctrl-action-btn-anchor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  button {
+    min-width: 46px;
+    min-height: 44px;
+    padding: 10px 14px;
   }
 }
 

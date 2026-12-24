@@ -87,6 +87,110 @@ const MitoStockInput = asMito(StockInput);
 const MitoTextArea = asMito(TextAreaInput);
 const MitoToggleInput = asMito(ToggleInput);
 
+
+const SCOPED_ACTION_AND_BUTTON_POLISH = `
+  .ctrl-action-btn-anchor .mito-ab-outline {
+    border-width: 1.5px;
+  }
+  .ctrl-btn-anchor {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ctrl-btn-anchor .mito-btn.mito-btn-outline:not(.mito-btn-dark) {
+    background: transparent !important;
+    border: 1.5px solid #1e293b !important;
+    color: #0f172a !important;
+    text-shadow: none !important;
+  }
+  .ctrl-btn-anchor .mito-btn.mito-btn-outline:not(.mito-btn-dark):hover:not(:disabled) {
+    background: #1e293b !important;
+    border-color: #1e293b !important;
+    color: #ffffff !important;
+  }
+  .ctrl-btn-anchor .mito-btn.mito-btn-outline.mito-btn-dark {
+    background: transparent !important;
+    border: 1.5px solid #e2e8f0 !important;
+    color: #f8fafc !important;
+    text-shadow: none !important;
+  }
+  .ctrl-btn-anchor .mito-btn.mito-btn-outline.mito-btn-dark:hover:not(:disabled) {
+    background: #e2e8f0 !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+  }
+  .ctrl-btn-anchor .mito-btn.mito-btn-neumorphic:not(.mito-btn-dark) {
+    background: #e0e5ec !important;
+    color: #1e293b !important;
+    border-color: transparent !important;
+    box-shadow: 5px 5px 10px #bec3c9, -5px -5px 10px #ffffff !important;
+    text-shadow: none !important;
+  }
+  .ctrl-btn-anchor .mito-btn.mito-btn-neumorphic.mito-btn-dark {
+    background: #1b2130 !important;
+    color: #f8fafc !important;
+    border-color: transparent !important;
+    box-shadow: 5px 5px 10px #121620, -5px -5px 10px #242c40 !important;
+    text-shadow: none !important;
+  }
+  .ctrl-btn-anchor .mito-btn.mito-btn-skeuomorphic:not(.mito-btn-dark) {
+    background-color: #f8fafc !important;
+    background-image: linear-gradient(180deg, #ffffff 0%, #e4e9f2 100%) !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(15, 23, 42, 0.18) !important;
+    box-shadow:
+      inset 0 1px 1px #ffffff,
+      inset 0 -1px 2px rgba(15, 23, 42, 0.08),
+      0 4px 10px rgba(15, 23, 42, 0.12),
+      0 0 0 3px rgba(15, 23, 42, 0.05) !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  .ctrl-btn-anchor .mito-btn.mito-btn-skeuomorphic:not(.mito-btn-dark):hover:not(:disabled) {
+    background-image: linear-gradient(180deg, #ffffff 0%, #eef2f8 100%) !important;
+    color: #4f46e5 !important;
+    border-color: rgba(79, 70, 229, 0.35) !important;
+    box-shadow:
+      inset 0 1px 1px #ffffff,
+      0 6px 14px rgba(15, 23, 42, 0.15),
+      0 0 0 3px rgba(79, 70, 229, 0.12) !important;
+  }
+  .ctrl-btn-anchor .mito-btn.mito-btn-skeuomorphic:not(.mito-btn-dark):active:not(:disabled) {
+    background-image: linear-gradient(180deg, #dde3ee 0%, #f1f5f9 100%) !important;
+    box-shadow:
+      inset 0 2px 5px rgba(15, 23, 42, 0.18),
+      0 0 0 3px rgba(15, 23, 42, 0.05) !important;
+    transform: translateY(1px);
+  }
+  .ctrl-btn-anchor .mito-btn.mito-btn-skeuomorphic.mito-btn-dark {
+    background-color: #252c3d !important;
+    background-image: linear-gradient(180deg, #2f374c 0%, #1c2231 100%) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.18),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.45),
+      0 6px 14px rgba(0, 0, 0, 0.48),
+      0 0 0 3px rgba(0, 0, 0, 0.28) !important;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.65) !important;
+  }
+  .ctrl-btn-anchor .mito-btn.mito-btn-skeuomorphic.mito-btn-dark:hover:not(:disabled) {
+    background-image: linear-gradient(180deg, #364057 0%, #21283a 100%) !important;
+    color: #ffffff !important;
+    border-color: rgba(129, 140, 248, 0.45) !important;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.22),
+      0 8px 16px rgba(0, 0, 0, 0.55),
+      0 0 0 3px rgba(129, 140, 248, 0.18) !important;
+  }
+  .ctrl-btn-anchor .mito-btn.mito-btn-skeuomorphic.mito-btn-dark:active:not(:disabled) {
+    background-image: linear-gradient(180deg, #181d2a 0%, #252c3d 100%) !important;
+    box-shadow:
+      inset 0 2px 6px rgba(0, 0, 0, 0.65),
+      0 0 0 3px rgba(0, 0, 0, 0.28) !important;
+    transform: translateY(1px);
+  }
+`;
+
 /* -------------------------------------------------------------------------- */
 /* INLINE VECTOR ICONS                                                        */
 /* -------------------------------------------------------------------------- */
@@ -347,7 +451,7 @@ const ControlShowcaseCell = memo(
         const [textVal, setTextVal] = useState('name@enterprise.com');
         const [passVal, setPassVal] = useState('ZeroTrust#2026!');
         const [areaVal, setAreaVal] = useState(
-            'Enforce strict xFormSchema validation and zero-trust BFF headers across agentic routes.'
+            'Enforce strict xFormSchema validation & zero-trust BFF headers.'
         );
         const [numVal, setNumVal] = useState<number>(8);
         const [currVal, setCurrVal] = useState<string>('2450.00');
@@ -397,9 +501,8 @@ const ControlShowcaseCell = memo(
                     break;
                 }
                 case 'TextAreaInput': {
-                    const msg =
-                        'Enforce strict xFormSchema validation and zero-trust BFF headers across agentic routes.';
-                    setAreaVal(msg.slice(0, Math.min(msg.length, ((tick * 3) % (msg.length + 12)) + 8)));
+                    const msg = 'Enforce strict xFormSchema validation & zero-trust BFF headers.';
+                    setAreaVal(msg.slice(0, Math.min(msg.length, ((tick * 3) % (msg.length + 10)) + 8)));
                     break;
                 }
                 case 'NumberInput':
@@ -455,85 +558,175 @@ const ControlShowcaseCell = memo(
             }
         }, [tick, isSimulating, spec.kind]);
 
-        const is3d = design === 'neumorphic' || design === 'skeuomorphic';
-        const lightFieldBg = is3d ? '#e0e5ec' : '#ffffff';
-        const darkFieldBg = is3d ? '#1c2232' : '#1f2637';
+        // Mode-resolved surface & text tokens so Vinci 3D environment calculations never retain light hexes in dark mode
+        const resolvedInputBg =
+            design === 'neumorphic'
+                ? darkMode
+                    ? '#1b2130'
+                    : '#e0e5ec'
+                : design === 'skeuomorphic'
+                ? darkMode
+                    ? '#121723'
+                    : '#eef2f7'
+                : darkMode
+                ? '#1a2132'
+                : '#ffffff';
+
+        const resolvedInputText = darkMode ? '#f8fafc' : '#0f172a';
         const accentHex = darkMode ? '#818cf8' : '#4f46e5';
         const activeStock = STOCK_SNAPSHOTS[stockIdx];
 
         const inputThemeProps = {
             design,
             darkMode,
-            backgroundColor: lightFieldBg,
-            darkBackgroundColor: darkFieldBg,
-            textColor: '#111827',
-            darkTextColor: '#f8fafc',
+            backgroundColor: resolvedInputBg,
+            darkBackgroundColor: resolvedInputBg,
+            textColor: resolvedInputText,
+            darkTextColor: resolvedInputText,
             activeColor: accentHex,
             width: 12,
         };
 
-        const btnPalette =
+        // Shared compound palette for ButtonGroup, FloatingActionButton & FloatingOptionsButton (kept intact)
+        const resolvedBtnPalette =
             design === 'outline'
                 ? {
-                      backgroundColor: '#1e293b',
-                      textColor: '#0f172a',
-                      hoverColor: '#1e293b',
-                      hoverTextColor: '#ffffff',
+                      backgroundColor: darkMode ? '#e2e8f0' : '#1e293b',
                       darkBackgroundColor: '#e2e8f0',
+                      textColor: darkMode ? '#f8fafc' : '#0f172a',
                       darkTextColor: '#f8fafc',
+                      hoverColor: darkMode ? '#e2e8f0' : '#1e293b',
                       darkHoverColor: '#e2e8f0',
+                      hoverTextColor: darkMode ? '#0f172a' : '#ffffff',
                       darkHoverTextColor: '#0f172a',
                   }
                 : design === 'material'
                 ? {
-                      backgroundColor: '#4f46e5',
-                      textColor: '#ffffff',
-                      hoverColor: '#4338ca',
+                      backgroundColor: darkMode ? '#6366f1' : '#4f46e5',
                       darkBackgroundColor: '#6366f1',
+                      textColor: '#ffffff',
                       darkTextColor: '#ffffff',
+                      hoverColor: '#4338ca',
                       darkHoverColor: '#4f46e5',
                   }
                 : design === 'neumorphic'
                 ? {
-                      backgroundColor: '#e0e5ec',
-                      textColor: '#1e293b',
-                      darkBackgroundColor: '#1c2232',
-                      darkTextColor: '#e2e8f0',
+                      backgroundColor: darkMode ? '#1b2130' : '#e0e5ec',
+                      darkBackgroundColor: '#1b2130',
+                      textColor: darkMode ? '#f8fafc' : '#1e293b',
+                      darkTextColor: '#f8fafc',
                   }
                 : {
-                      backgroundColor: '#f8fafc',
-                      textColor: '#0f172a',
+                      backgroundColor: darkMode ? '#252c3d' : '#ffffff',
                       darkBackgroundColor: '#252c3d',
+                      textColor: darkMode ? '#f8fafc' : '#1e293b',
                       darkTextColor: '#f8fafc',
+                  };
+
+        // Dedicated ActionButton props matching ActionButtonProps (transparent fill + borderColor in outline)
+        const resolvedActionButtonProps =
+            design === 'outline'
+                ? {
+                      backgroundColor: 'transparent',
+                      darkBackgroundColor: 'transparent',
+                      borderColor: darkMode ? '#e2e8f0' : '#1e293b',
+                      textColor: '#0f172a',
+                      darkTextColor: '#f8fafc',
+                      hoverBackgroundColor: darkMode ? '#e2e8f0' : '#1e293b',
+                      hoverTextColor: darkMode ? '#0f172a' : '#ffffff',
+                  }
+                : design === 'material'
+                ? {
+                      backgroundColor: '#4f46e5',
+                      darkBackgroundColor: '#6366f1',
+                      textColor: '#ffffff',
+                      darkTextColor: '#ffffff',
+                      hoverBackgroundColor: darkMode ? '#4f46e5' : '#4338ca',
+                      hoverTextColor: '#ffffff',
+                  }
+                : design === 'neumorphic'
+                ? {
+                      backgroundColor: darkMode ? '#1b2130' : '#e0e5ec',
+                      darkBackgroundColor: '#1b2130',
+                      textColor: '#1e293b',
+                      darkTextColor: '#f8fafc',
+                      hoverTextColor: darkMode ? '#818cf8' : '#4f46e5',
+                  }
+                : {
+                      backgroundColor: darkMode ? '#252c3d' : '#ffffff',
+                      darkBackgroundColor: '#252c3d',
+                      textColor: '#0f172a',
+                      darkTextColor: '#f8fafc',
+                      hoverTextColor: darkMode ? '#ffffff' : '#4f46e5',
+                  };
+
+        // Dedicated Button props with light & dark* variables synced to active darkMode
+        const resolvedPrimaryButtonProps =
+            design === 'outline'
+                ? {
+                      backgroundColor: darkMode ? '#e2e8f0' : '#1e293b',
+                      darkBackgroundColor: darkMode ? '#e2e8f0' : '#1e293b',
+                      textColor: darkMode ? '#f8fafc' : '#0f172a',
+                      darkTextColor: darkMode ? '#f8fafc' : '#0f172a',
+                      hoverColor: darkMode ? '#e2e8f0' : '#1e293b',
+                      darkHoverColor: darkMode ? '#e2e8f0' : '#1e293b',
+                      hoverTextColor: darkMode ? '#0f172a' : '#ffffff',
+                      darkHoverTextColor: darkMode ? '#0f172a' : '#ffffff',
+                  }
+                : design === 'material'
+                ? {
+                      backgroundColor: darkMode ? '#6366f1' : '#4f46e5',
+                      darkBackgroundColor: darkMode ? '#6366f1' : '#4f46e5',
+                      textColor: '#ffffff',
+                      darkTextColor: '#ffffff',
+                      hoverColor: darkMode ? '#4f46e5' : '#4338ca',
+                      darkHoverColor: darkMode ? '#4f46e5' : '#4338ca',
+                      hoverTextColor: '#ffffff',
+                      darkHoverTextColor: '#ffffff',
+                  }
+                : design === 'neumorphic'
+                ? {
+                      backgroundColor: darkMode ? '#1b2130' : '#e0e5ec',
+                      darkBackgroundColor: darkMode ? '#1b2130' : '#e0e5ec',
+                      textColor: darkMode ? '#f8fafc' : '#1e293b',
+                      darkTextColor: darkMode ? '#f8fafc' : '#1e293b',
+                  }
+                : {
+                      backgroundColor: darkMode ? '#252c3d' : '#f8fafc',
+                      darkBackgroundColor: darkMode ? '#252c3d' : '#f8fafc',
+                      textColor: darkMode ? '#f8fafc' : '#0f172a',
+                      darkTextColor: darkMode ? '#f8fafc' : '#0f172a',
                   };
 
         const renderControl = () => {
             switch (spec.kind) {
                 case 'ActionButton':
                     return (
-                        <MitoActionButton
-                            alias="astDoctorAction"
-                            design={design}
-                            darkMode={darkMode}
-                            {...btnPalette}
-                            icon={isSimulating && tick % 2 === 1 ? <SparkleSvg /> : <BoltSvg />}
-                            aria-label="Run AST Doctor"
-                            onClick={() => setTick((t) => t + 1)}
-                        >
-                            <BoltSvg />
-                        </MitoActionButton>
+                        <div className="ctrl-action-btn-anchor">
+                            <MitoActionButton
+                                design={design}
+                                darkMode={darkMode}
+                                tactile={design !== 'neumorphic'}
+                                {...resolvedActionButtonProps}
+                                icon={isSimulating && tick % 2 === 1 ? <SparkleSvg /> : <BoltSvg />}
+                                aria-label="Run AST Doctor"
+                                onClick={() => setTick((t) => t + 1)}
+                            />
+                        </div>
                     );
                 case 'Button': {
                     const labels = ['Commit Blueprint', 'Deploying Edge...', '✓ Deployed'];
                     return (
-                        <MitoButton
-                            design={design}
-                            darkMode={darkMode}
-                            {...btnPalette}
-                            onClick={() => setTick((t) => t + 1)}
-                        >
-                            {labels[isSimulating ? tick % 3 : 0]}
-                        </MitoButton>
+                        <div className="ctrl-btn-anchor">
+                            <MitoButton
+                                variant={design}
+                                darkMode={darkMode}
+                                {...resolvedPrimaryButtonProps}
+                                onClick={() => setTick((t) => t + 1)}
+                            >
+                                {labels[isSimulating ? tick % 3 : 0]}
+                            </MitoButton>
+                        </div>
                     );
                 }
                 case 'ButtonGroup':
@@ -547,7 +740,7 @@ const ControlShowcaseCell = memo(
                             onChange={(val: unknown) => {
                                 if (typeof val === 'string') setGroupVal(val);
                             }}
-                            {...btnPalette}
+                            {...resolvedBtnPalette}
                         >
                             <ButtonGroup.Item value="edge">Edge</ButtonGroup.Item>
                             <ButtonGroup.Item value="vpc">VPC</ButtonGroup.Item>
@@ -560,9 +753,11 @@ const ControlShowcaseCell = memo(
                             <MitoFAB
                                 alias="quickScaffoldFab"
                                 design={design}
+                                variant={design}
                                 darkMode={darkMode}
+                                isDarkMode={darkMode}
                                 offset={0}
-                                {...btnPalette}
+                                {...resolvedBtnPalette}
                                 icon={isSimulating && tick % 2 === 1 ? <SparkleSvg /> : <PlusSvg />}
                                 aria-label="Quick Scaffold Action"
                                 onClick={() => setTick((t) => t + 1)}
@@ -583,7 +778,7 @@ const ControlShowcaseCell = memo(
                                 onChange={(val: unknown) => {
                                     if (typeof val === 'string') setFobVal(val);
                                 }}
-                                {...btnPalette}
+                                {...resolvedBtnPalette}
                             >
                                 <FloatingOptionsButton.Item value="settings">
                                     <SettingsSvg />
@@ -744,12 +939,16 @@ const ControlShowcaseCell = memo(
                         >
                             <div
                                 style={{
-                                    marginTop: '6px',
-                                    padding: '6px 10px',
+                                    gridColumn: '1 / -1',
+                                    width: '100%',
+                                    boxSizing: 'border-box',
+                                    padding: '7px 11px',
                                     borderRadius: '8px',
-                                    fontSize: '0.75rem',
-                                    background: 'rgba(129, 140, 248, 0.16)',
-                                    color: 'var(--ctrl-heading)',
+                                    fontSize: '0.78rem',
+                                    background: darkMode
+                                        ? 'rgba(129, 140, 248, 0.18)'
+                                        : 'rgba(79, 70, 229, 0.12)',
+                                    color: resolvedInputText,
                                 }}
                             >
                                 Escalation Pod: <strong>SecOps-L2</strong>
@@ -825,6 +1024,12 @@ const ControlShowcaseCell = memo(
                 ? ADAPTER_OPTIONS
                 : null;
         const activeDropdownVal = spec.kind === 'SelectInput' ? selectVal : dropVal;
+        const stageVariantClass =
+            design === 'neumorphic'
+                ? 'stage-neumorphic'
+                : design === 'skeuomorphic'
+                ? 'stage-skeuomorphic'
+                : '';
         const resetKey = `${spec.kind}-${design}-${darkMode ? 'dark' : 'light'}`;
 
         return (
@@ -851,7 +1056,7 @@ const ControlShowcaseCell = memo(
                 </div>
                 <p className="ctrl-comp-desc">{spec.desc}</p>
                 <div
-                    className={`ctrl-stage-well ${is3d ? 'is-3d-surface' : ''} ${
+                    className={`ctrl-stage-well ${stageVariantClass} ${
                         spec.centered ? 'center-stage' : ''
                     }`.trim()}
                 >
@@ -1160,6 +1365,8 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
     return (
         <GlobalUIProvider themeColors={{ light: '#4f46e5', dark: '#818cf8' }}>
             <main className="maison-enterprise-layout controls-page-wrapper">
+                <style dangerouslySetInnerHTML={{ __html: SCOPED_ACTION_AND_BUTTON_POLISH }} />
+
                 <div className="maison-bg-canvas">
                     <div className="ambient-orb orb-1"></div>
                     <div className="ambient-orb orb-2"></div>
