@@ -1,4 +1,4 @@
-import type { XFormType } from "@emeraldemperaur/vector-sigma";
+import type { XFormType } from "@emeraldemperaur/mito-ui";
 
 export const xFormN8NPrototypeData: XFormType = {
   uuid: "8344e117-2d01-4070-b279-b4bae1cad36c",
