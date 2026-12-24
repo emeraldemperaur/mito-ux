@@ -69,10 +69,17 @@ export interface VectorSigmaUseCaseConfig {
 
 const svgUri = (svg: string) => `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 
+export const getUavLogoUri = (darkMode: boolean) =>
+    svgUri(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <g transform="translate(300,300)">
+    <path fill="${darkMode ? '#ffffff' : '#000000'}" d="M120,-157.6C152.7,-141.5,174.3,-102.6,194.8,-58.8C215.3,-14.9,234.6,33.8,228.4,80.8C222.2,127.8,190.4,173.1,148.1,184C105.8,195,52.9,171.5,-2.4,174.8C-57.8,178.2,-115.6,208.4,-137.5,190.9C-159.3,173.3,-145.3,108,-153,56.3C-160.7,4.6,-190.2,-33.4,-178.3,-54.2C-166.4,-75.1,-113.2,-78.8,-76.6,-93.6C-40,-108.3,-20,-134.2,11.9,-150.5C43.7,-166.8,87.4,-173.6,120,-157.6Z" />
+  </g>
+</svg>`
+    );
+
 export const INTEGRATION_LOGOS: Record<VectorSigmaUseCaseId, string> = {
-    'uav-robotics': svgUri(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#0284C7"/><circle cx="10" cy="10" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="26" cy="10" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="10" cy="26" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="26" cy="26" r="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 13l10 10M23 13L13 23" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><rect x="15" y="15" width="6" height="6" rx="2" fill="#38BDF8" stroke="#fff" stroke-width="1.5"/></svg>`
-    ),
+    'uav-robotics': getUavLogoUri(false),
     airflow: svgUri(
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#0B192C"/><path d="M18 18L18 5c5 0 8 4 8 8l-8 5z" fill="#017CEE"/><path d="M18 18l13 0c0 5-4 8-8 8l-5-8z" fill="#00C7D4"/><path d="M18 18l0 13c-5 0-8-4-8-8l8-5z" fill="#00AD46"/><path d="M18 18L5 18c0-5 4-8 8-8l5 8z" fill="#E43921"/><circle cx="18" cy="18" r="2.6" fill="#fff"/></svg>`
     ),
@@ -690,7 +697,7 @@ export const VECTOR_SIGMA_USE_CASES: VectorSigmaUseCaseConfig[] = [
         protocolBadge: 'ROS2 • WebRTC',
         logoImg: INTEGRATION_LOGOS['uav-robotics'],
         brandColor: '#0284C7',
-        appBannerTitle: 'Aegis BVLOS UAV & Teleoperation Flight Deck',
+        appBannerTitle: 'MekaGodzilla Teleoperation Flight Deck',
         appBannerSubtitle: 'Validate geofence ceilings, SatCom/5G links, and RTH failsafes prior to mission arm.',
         endpointUrl: 'https://teleop-gateway.internal/api/ros2/mission-dispatch',
         summary:

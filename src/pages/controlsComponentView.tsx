@@ -38,12 +38,13 @@ import {
     ToggleInput,
     type InputOption,
 } from '@emeraldemperaur/mito-ui';
+import BlobLogo from '../components/DripLogo';
 import {
     VECTOR_SIGMA_USE_CASES,
+    getUavLogoUri,
     type VectorSigmaUseCaseConfig,
     type VectorSigmaUseCaseId,
 } from '../utils/vectorSigmaUseCases';
-import devLogoDark from '../assets/me-dev-icon.png';
 import netflixIcon from '../assets/netflix-icon.webp';
 import butterflyMXIcon from '../assets/butterfly-mx-icon.png';
 import wealthsimpleIcon from '../assets/wealthsimple-icon.jpg';
@@ -54,8 +55,11 @@ import '../styles/homePage.scss';
 import '../styles/controlsComponents.scss';
 
 type ControlDesignVariant = 'skeuomorphic' | 'neumorphic' | 'material' | 'outline';
+type VectorSigmaDisplayMode = 'accordion' | 'codice' | 'codex' | 'dual';
 type StudioViewMode = 'render' | 'code' | 'schema';
 type TabletAppId = 'vectorsigma' | 'netflix' | 'butterflymx' | 'wealthsimple' | 'aircanada';
+
+const VS_DISPLAY_MODES: readonly VectorSigmaDisplayMode[] = ['accordion', 'codice', 'codex', 'dual'];
 
 const loadSyntaxHighlighter = () =>
     import('react-syntax-highlighter').then((module) => ({
@@ -87,8 +91,12 @@ const MitoStockInput = asMito(StockInput);
 const MitoTextArea = asMito(TextAreaInput);
 const MitoToggleInput = asMito(ToggleInput);
 
-
+/* Scoped polish for ActionButton, Button, Display Mode switcher & Mito BlobLogo dock icon */
 const SCOPED_ACTION_AND_BUTTON_POLISH = `
+  .ctrl-category-band:hover,
+  .ctrl-category-band:focus-within {
+    z-index: 10;
+  }
   .ctrl-action-btn-anchor .mito-ab-outline {
     border-width: 1.5px;
   }
@@ -188,6 +196,176 @@ const SCOPED_ACTION_AND_BUTTON_POLISH = `
       inset 0 2px 6px rgba(0, 0, 0, 0.65),
       0 0 0 3px rgba(0, 0, 0, 0.28) !important;
     transform: translateY(1px);
+  }
+
+  /* Compact VectorSigma Display Mode Switcher positioned above Tablet Frame */
+  .vs-displaymode-bar {
+    align-self: center;
+    margin: -22px auto -22px auto;
+    padding: 5px 6px 5px 14px;
+    border-radius: 12px;
+    background: var(--ctrl-card-bg);
+    border: 1px solid var(--ctrl-card-border);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  body.light-mode .vs-displaymode-bar {
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  }
+  .vs-dm-label {
+    font-family: 'Google Sans Code', ui-monospace, monospace;
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ctrl-muted);
+    user-select: none;
+  }
+  .vs-dm-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 9px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--ctrl-card-border);
+  }
+  body.light-mode .vs-dm-tabs {
+    background: #e2e8f0;
+  }
+  .vs-dm-btn {
+    padding: 5px 12px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: var(--ctrl-text);
+    font-family: 'Google Sans Code', ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .vs-dm-btn:hover {
+    color: var(--ctrl-heading);
+  }
+  .vs-dm-btn.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  body.light-mode .vs-dm-btn.active {
+    background: #0f172a;
+    color: #ffffff;
+  }
+  @media (max-width: 520px) {
+    .vs-displaymode-bar {
+      padding: 8px 10px;
+    }
+  }
+
+  /* First Dock Icon: White BlobLogo on Sleek Black App Squircle */
+  .dock-icon.dock-icon-mito {
+    background-color: #000000 !important;
+    background-image: linear-gradient(180deg, #16181f 0%, #000000 100%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    color: #ffffff !important;
+    overflow: hidden;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.18),
+      0 4px 10px rgba(0, 0, 0, 0.34) !important;
+  }
+  .dock-icon.dock-icon-mito svg {
+    width: 54% !important;
+    height: 54% !important;
+    max-width: 28px;
+    max-height: 28px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  /* Native CountrySelectInput Popover Preview Parity */
+  .ctrl-sim-country-popover {
+    position: absolute;
+    top: calc(100% - 4px);
+    left: 14px;
+    right: 14px;
+    z-index: 45;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+    animation: ctrlMenuReveal 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    background-color: var(--country-pop-bg, #ffffff);
+    border: 1px solid var(--country-pop-border, #d1d5db);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.12), 0 4px 6px -2px rgba(0, 0, 0, 0.06);
+  }
+  .ctrl-sim-country-popover.is-dark {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.55);
+  }
+  .ctrl-sim-country-search {
+    position: relative;
+    padding: 8px;
+    border-bottom: 1px solid var(--country-pop-border, #d1d5db);
+    background-color: var(--country-pop-bg, #ffffff);
+  }
+  .ctrl-sim-country-search svg {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--country-pop-placeholder, #9ca3af);
+  }
+  .ctrl-sim-country-search-box {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 10px 6px 30px;
+    border: 1px solid var(--country-pop-border, #d1d5db);
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    color: var(--country-pop-placeholder, #9ca3af);
+    background: transparent;
+  }
+  .ctrl-sim-country-list {
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .ctrl-sim-country-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 12px;
+    border-radius: 4px;
+    font-size: 0.84rem;
+    font-weight: 400;
+    color: var(--country-pop-text, #111827);
+  }
+  .ctrl-sim-country-item.selected {
+    background-color: var(--country-pop-active, #4f46e5);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .content-layer:has(.ctrl-ribbon-bar) {
+    z-index: 40 !important;
+  }
+  .ctrl-bands-stack {
+    position: relative;
+    z-index: 20 !important;
+  }
+  .vs-section-container {
+    position: relative;
+    z-index: 2 !important;
   }
 `;
 
@@ -330,6 +508,8 @@ interface ControlItemSpec {
     centered?: boolean;
 }
 
+type DropdownPreviewOption = InputOption & { flagSvg?: ReactNode };
+
 const CONTROL_CATEGORIES: Array<{
     id: string;
     eyebrow: string;
@@ -414,16 +594,88 @@ const TRANSPORT_OPTIONS: InputOption[] = [
     { optionid: 3, optionvalue: 'bearer', text: 'Bearer Key' },
 ];
 
-const ADAPTER_OPTIONS: InputOption[] = [
+const ADAPTER_OPTIONS: DropdownPreviewOption[] = [
     { optionid: 1, optionvalue: 'vercel-ai', text: 'Vercel AI SDK', tag: 'EDGE' },
     { optionid: 2, optionvalue: 'aws-bedrock', text: 'AWS Bedrock Nova', tag: 'VPC' },
     { optionid: 3, optionvalue: 'anthropic', text: 'Anthropic SSE', tag: 'MCP' },
 ];
 
-const MODEL_SELECT_OPTIONS: InputOption[] = [
+const MODEL_SELECT_OPTIONS: DropdownPreviewOption[] = [
     { optionid: 1, optionvalue: 'claude4', text: 'Claude 4 Sonnet', tag: 'FAST' },
     { optionid: 2, optionvalue: 'gpt4o', text: 'GPT-4 Omni', tag: 'FLAGSHIP' },
     { optionid: 3, optionvalue: 'nova-pro', text: 'Amazon Nova Pro', tag: 'BEDROCK' },
+];
+
+const COUNTRY_PREVIEW_OPTIONS: DropdownPreviewOption[] = [
+    {
+        optionid: 1,
+        optionvalue: 'CA',
+        text: 'Canada',
+        flagSvg: (
+            <svg width="18" height="13" viewBox="0 0 16 12" style={{ borderRadius: '2px', flexShrink: 0 }} aria-hidden="true">
+                <rect width="16" height="12" fill="#ffffff" />
+                <rect width="4" height="12" x="0" fill="#dc2626" />
+                <rect width="4" height="12" x="12" fill="#dc2626" />
+                <path d="M8 2.8l1.1 2.1 1.7-.4-1 1.8 1.2.9-1.9.3-.3 1.9h-1.6l-.3-1.9-1.9-.3 1.2-.9-1-1.8 1.7.4z" fill="#dc2626" />
+            </svg>
+        ),
+    },
+    {
+        optionid: 2,
+        optionvalue: 'NG',
+        text: 'Nigeria',
+        flagSvg: (
+            <svg width="18" height="13" viewBox="0 0 16 12" style={{ borderRadius: '2px', flexShrink: 0 }} aria-hidden="true">
+                <rect width="16" height="12" fill="#ffffff" />
+                <rect width="5.34" height="12" x="0" fill="#008751" />
+                <rect width="5.34" height="12" x="10.66" fill="#008751" />
+            </svg>
+        ),
+    },
+    {
+        optionid: 3,
+        optionvalue: 'US',
+        text: 'United States',
+        flagSvg: (
+            <svg width="18" height="13" viewBox="0 0 16 12" style={{ borderRadius: '2px', flexShrink: 0 }} aria-hidden="true">
+                <rect width="16" height="12" fill="#ffffff" />
+                <rect width="16" height="1.7" y="0" fill="#dc2626" />
+                <rect width="16" height="1.7" y="3.4" fill="#dc2626" />
+                <rect width="16" height="1.7" y="6.8" fill="#dc2626" />
+                <rect width="16" height="1.9" y="10.1" fill="#dc2626" />
+                <rect width="7" height="6.8" x="0" y="0" fill="#1e3a8a" />
+            </svg>
+        ),
+    },
+    {
+        optionid: 4,
+        optionvalue: 'FR',
+        text: 'France',
+        flagSvg: (
+            <svg width="18" height="13" viewBox="0 0 16 12" style={{ borderRadius: '2px', flexShrink: 0 }} aria-hidden="true">
+                <rect width="5.34" height="12" x="0" fill="#1d4ed8" />
+                <rect width="5.33" height="12" x="5.33" fill="#ffffff" />
+                <rect width="5.34" height="12" x="10.66" fill="#dc2626" />
+            </svg>
+        ),
+    },
+    {
+        optionid: 5,
+        optionvalue: 'JP',
+        text: 'Japan',
+        flagSvg: (
+            <svg
+                width="18"
+                height="13"
+                viewBox="0 0 16 12"
+                style={{ borderRadius: '2px', flexShrink: 0, boxShadow: 'inset 0 0 0 0.75px rgba(148,163,184,0.45)' }}
+                aria-hidden="true"
+            >
+                <rect width="16" height="12" fill="#ffffff" />
+                <circle cx="8" cy="6" r="3.1" fill="#dc2626" />
+            </svg>
+        ),
+    },
 ];
 
 const STOCK_SNAPSHOTS: Array<{ symbol: string; price: string }> = [
@@ -548,7 +800,7 @@ const ControlShowcaseCell = memo(
                     setSelectVal(['claude4', 'gpt4o', 'nova-pro'][tick % 3]);
                     break;
                 case 'CountrySelectInput':
-                    setCountryVal(['CA', 'US', 'FR', 'JP'][tick % 4]);
+                    setCountryVal(['CA', 'NG', 'US', 'FR', 'JP'][tick % 5]);
                     break;
                 case 'DatePickerInput':
                     setDateVal([new Date(2026, 11, 23), new Date(2027, 0, 15), new Date(2027, 1, 10)][tick % 3]);
@@ -558,7 +810,6 @@ const ControlShowcaseCell = memo(
             }
         }, [tick, isSimulating, spec.kind]);
 
-        // Mode-resolved surface & text tokens so Vinci 3D environment calculations never retain light hexes in dark mode
         const resolvedInputBg =
             design === 'neumorphic'
                 ? darkMode
@@ -587,7 +838,6 @@ const ControlShowcaseCell = memo(
             width: 12,
         };
 
-        // Shared compound palette for ButtonGroup, FloatingActionButton & FloatingOptionsButton (kept intact)
         const resolvedBtnPalette =
             design === 'outline'
                 ? {
@@ -623,7 +873,6 @@ const ControlShowcaseCell = memo(
                       darkTextColor: '#f8fafc',
                   };
 
-        // Dedicated ActionButton props matching ActionButtonProps (transparent fill + borderColor in outline)
         const resolvedActionButtonProps =
             design === 'outline'
                 ? {
@@ -660,7 +909,6 @@ const ControlShowcaseCell = memo(
                       hoverTextColor: darkMode ? '#ffffff' : '#4f46e5',
                   };
 
-        // Dedicated Button props with light & dark* variables synced to active darkMode
         const resolvedPrimaryButtonProps =
             design === 'outline'
                 ? {
@@ -1010,6 +1258,7 @@ const ControlShowcaseCell = memo(
                             {...inputThemeProps}
                             alias="dataResidency"
                             inputLabel="Data Residency"
+                            enableSearch={true}
                             value={countryVal}
                             onChange={(v: unknown) => typeof v === 'string' && setCountryVal(v)}
                         />
@@ -1017,13 +1266,22 @@ const ControlShowcaseCell = memo(
             }
         };
 
-        const dropdownPreviewItems =
+        const dropdownPreviewItems: DropdownPreviewOption[] | null =
             spec.kind === 'SelectInput'
                 ? MODEL_SELECT_OPTIONS
                 : spec.kind === 'DropdownInput'
                 ? ADAPTER_OPTIONS
+                : spec.kind === 'CountrySelectInput'
+                ? COUNTRY_PREVIEW_OPTIONS
                 : null;
-        const activeDropdownVal = spec.kind === 'SelectInput' ? selectVal : dropVal;
+
+        const activeDropdownVal =
+            spec.kind === 'SelectInput'
+                ? selectVal
+                : spec.kind === 'DropdownInput'
+                ? dropVal
+                : countryVal;
+
         const stageVariantClass =
             design === 'neumorphic'
                 ? 'stage-neumorphic'
@@ -1067,19 +1325,57 @@ const ControlShowcaseCell = memo(
                     </div>
 
                     {isSimulating && !userClickedMenu && dropdownPreviewItems && (
-                        <div className="ctrl-sim-dropdown-tray" aria-hidden="true">
-                            {dropdownPreviewItems.map((opt) => (
-                                <div
-                                    key={opt.optionid}
-                                    className={`ctrl-sim-dropdown-item ${
-                                        String(opt.optionvalue) === activeDropdownVal ? 'active' : ''
-                                    }`}
-                                >
-                                    <span>{opt.text}</span>
-                                    {opt.tag && <span className="ctrl-opt-tag">{opt.tag}</span>}
+                        spec.kind === 'CountrySelectInput' ? (
+                            <div
+                                className={`ctrl-sim-country-popover ${darkMode ? 'is-dark' : ''}`}
+                                aria-hidden="true"
+                                style={
+                                    {
+                                        '--country-pop-bg': darkMode ? '#1e2436' : '#ffffff',
+                                        '--country-pop-border': darkMode ? '#4b5563' : '#d1d5db',
+                                        '--country-pop-text': resolvedInputText,
+                                        '--country-pop-placeholder': darkMode ? '#6b7280' : '#9ca3af',
+                                        '--country-pop-active': accentHex,
+                                    } as React.CSSProperties
+                                }
+                            >
+                                <div className="ctrl-sim-country-search">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <circle cx="11" cy="11" r="8" />
+                                        <path d="m21 21-4.3-4.3" />
+                                    </svg>
+                                    <div className="ctrl-sim-country-search-box">Search countries...</div>
                                 </div>
-                            ))}
-                        </div>
+                                <div className="ctrl-sim-country-list">
+                                    {dropdownPreviewItems.map((opt) => {
+                                        const isSelected = String(opt.optionvalue) === activeDropdownVal;
+                                        return (
+                                            <div
+                                                key={opt.optionid}
+                                                className={`ctrl-sim-country-item ${isSelected ? 'selected' : ''}`}
+                                            >
+                                                {opt.flagSvg}
+                                                <span>{opt.text}</span>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="ctrl-sim-dropdown-tray" aria-hidden="true">
+                                {dropdownPreviewItems.map((opt) => (
+                                    <div
+                                        key={opt.optionid}
+                                        className={`ctrl-sim-dropdown-item ${
+                                            String(opt.optionvalue) === activeDropdownVal ? 'active' : ''
+                                        }`}
+                                    >
+                                        <span>{opt.text}</span>
+                                        {opt.tag && <span className="ctrl-opt-tag">{opt.tag}</span>}
+                                    </div>
+                                ))}
+                            </div>
+                        )
                     )}
                 </div>
             </div>
@@ -1092,56 +1388,62 @@ ControlShowcaseCell.displayName = 'ControlShowcaseCell';
 /* VECTORSIGMA CLASS ORCHESTRATOR & PERFORMANT TABLET BROWSER                 */
 /* -------------------------------------------------------------------------- */
 
-const IPadVectorSigmaCanvas = ({
-    useCase,
-    design,
-    onDispatched,
-}: {
-    useCase: VectorSigmaUseCaseConfig;
-    design: ControlDesignVariant;
-    onDispatched: (msg: string) => void;
-}) => {
-    const builder = useMemo(
-        () => new VectorSigma(useCase.schema as unknown as ConstructorParameters<typeof VectorSigma>[0]),
-        [useCase.schema]
-    );
+const IPadVectorSigmaCanvas = memo(
+    ({
+        useCase,
+        design,
+        displayMode,
+        onDispatched,
+    }: {
+        useCase: VectorSigmaUseCaseConfig;
+        design: ControlDesignVariant;
+        displayMode: VectorSigmaDisplayMode;
+        onDispatched: (msg: string) => void;
+    }) => {
+        const builder = useMemo(
+            () => new VectorSigma(useCase.schema as unknown as ConstructorParameters<typeof VectorSigma>[0]),
+            [useCase.schema]
+        );
 
-    const isFlatVariant = design === 'material' || design === 'outline';
+        const isFlatVariant = design === 'material' || design === 'outline';
+        const resetKey = `${useCase.id}-${design}-${displayMode}`;
 
-    return (
-        <GlobalUIProvider themeColors={{ light: useCase.brandColor, dark: useCase.brandColor }}>
-            <div className={`ipad-form-surface ${design === 'neumorphic' ? 'is-neumorphic-canvas' : ''}`.trim()}>
-                <ControlCellBoundary label="VectorSigma" resetKey={`${useCase.id}-${design}`}>
-                    {builder.transform({
-                        displayMode: 'codex',
-                        design,
-                        readOnlyMode: false,
-                        brandColor: useCase.brandColor,
-                        logoPosition: useCase.schema.logoPosition,
-                        ...(isFlatVariant
-                            ? {
-                                  stepButtonColor: useCase.brandColor,
-                                  stepButtonTextColor: '#ffffff',
-                                  submitButtonColor: useCase.brandColor,
-                                  submitButtonTextColor: '#ffffff',
-                              }
-                            : {}),
-                        onSubmit: async (_values, actions, instance) => {
-                            const elapsed = instance?.timeCreated
-                                ? (((instance.timeSubmitted ?? Date.now()) - instance.timeCreated) / 1000).toFixed(1)
-                                : '1.1';
-                            onDispatched(
-                                `✓ Dispatched ${useCase.shortLabel} payload (${useCase.protocolBadge}) in ${elapsed}s`
-                            );
-                            actions?.setSubmitting?.(false);
-                            actions?.resetForm?.();
-                        },
-                    })}
-                </ControlCellBoundary>
-            </div>
-        </GlobalUIProvider>
-    );
-};
+        return (
+            <GlobalUIProvider themeColors={{ light: useCase.brandColor, dark: useCase.brandColor }}>
+                <div className={`ipad-form-surface ${design === 'neumorphic' ? 'is-neumorphic-canvas' : ''}`.trim()}>
+                    <ControlCellBoundary key={resetKey} label="VectorSigma" resetKey={resetKey}>
+                        {builder.transform({
+                            displayMode,
+                            design,
+                            readOnlyMode: false,
+                            brandColor: useCase.brandColor,
+                            logoPosition: useCase.schema.logoPosition,
+                            ...(isFlatVariant
+                                ? {
+                                      stepButtonColor: useCase.brandColor,
+                                      stepButtonTextColor: '#ffffff',
+                                      submitButtonColor: useCase.brandColor,
+                                      submitButtonTextColor: '#ffffff',
+                                  }
+                                : {}),
+                            onSubmit: async (_values, actions, instance) => {
+                                const elapsed = instance?.timeCreated
+                                    ? (((instance.timeSubmitted ?? Date.now()) - instance.timeCreated) / 1000).toFixed(1)
+                                    : '1.1';
+                                onDispatched(
+                                    `✓ Dispatched ${useCase.shortLabel} payload (${useCase.protocolBadge}) in ${elapsed}s`
+                                );
+                                actions?.setSubmitting?.(false);
+                                actions?.resetForm?.();
+                            },
+                        })}
+                    </ControlCellBoundary>
+                </div>
+            </GlobalUIProvider>
+        );
+    }
+);
+IPadVectorSigmaCanvas.displayName = 'IPadVectorSigmaCanvas';
 
 const TABLET_BROWSER_SITES: Record<
     Exclude<TabletAppId, 'vectorsigma'>,
@@ -1270,6 +1572,7 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
     const [designVariant, setDesignVariant] = useState<ControlDesignVariant>('skeuomorphic');
 
     const [activeUseCaseId, setActiveUseCaseId] = useState<VectorSigmaUseCaseId>('n8n');
+    const [vsDisplayMode, setVsDisplayMode] = useState<VectorSigmaDisplayMode>('codex');
     const [studioViewMode, setStudioViewMode] = useState<StudioViewMode>('render');
     const [activeTabletApp, setActiveTabletApp] = useState<TabletAppId | null>(null);
     const [isAwake, setIsAwake] = useState(false);
@@ -1323,18 +1626,39 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
         [activeUseCase.schema]
     );
 
-    const handleSelectUseCase = (id: VectorSigmaUseCaseId) => {
+    const activeCodeSnippet = useMemo(
+        () =>
+            activeUseCase.codeSnippet.replace(
+                "displayMode: 'codex'",
+                `displayMode: '${vsDisplayMode}'`
+            ),
+        [activeUseCase.codeSnippet, vsDisplayMode]
+    );
+
+    const handleSelectUseCase = useCallback((id: VectorSigmaUseCaseId) => {
         setActiveUseCaseId(id);
         setDispatchToast(null);
         setIsAwake(true);
         setIsUnlocked(true);
         setActiveTabletApp('vectorsigma');
-    };
+    }, []);
 
-    const launchDockApp = (app: TabletAppId) => {
+    const handleSelectDisplayMode = useCallback((mode: VectorSigmaDisplayMode) => {
+        setVsDisplayMode(mode);
+        setStudioViewMode('render');
+        setIsAwake(true);
+        setIsUnlocked(true);
+        setActiveTabletApp('vectorsigma');
+    }, []);
+
+    const handleDispatchedToast = useCallback((msg: string) => {
+        setDispatchToast(msg);
+    }, []);
+
+    const launchDockApp = useCallback((app: TabletAppId) => {
         setDispatchToast(null);
         setActiveTabletApp(app);
-    };
+    }, []);
 
     const handlePowerClick = () => {
         if (isAwake) {
@@ -1356,7 +1680,7 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
     const isBrowserDark = activeTabletApp !== null && activeTabletApp !== 'vectorsigma';
     const isInspectorFlipped = studioViewMode !== 'render';
     const inspectorContent =
-        studioViewMode === 'schema' ? formattedSchemaJson : activeUseCase.codeSnippet;
+        studioViewMode === 'schema' ? formattedSchemaJson : activeCodeSnippet;
     const inspectorFilename =
         studioViewMode === 'schema'
             ? `${activeUseCase.shortLabel.replace(/\s+/g, '')}.xform.json`
@@ -1375,7 +1699,6 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
                     <div className="noise-overlay"></div>
                 </div>
 
-                {/* HERO & ARCHITECTURAL OVERVIEW */}
                 <div className="content-layer controls-page-container">
                     <section className="controls-hero-section">
                         <h1 className="display-heading" style={{ marginTop: '24px' }}>
@@ -1450,7 +1773,6 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
                     </section>
                 </div>
 
-                {/* STICKY CATEGORY RIBBON & 4-VARIANT TOGGLE */}
                 <div className="content-layer" style={{ padding: '0 16px' }}>
                     <div className="ctrl-ribbon-bar">
                         <div className="ctrl-cat-jumps" role="navigation" aria-label="Control categories">
@@ -1490,7 +1812,6 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
                     </div>
                 </div>
 
-                {/* BUBBLE-SEPARATED 22-COMPONENT LIVE SHOWCASE BANDS */}
                 <div className="content-layer ctrl-bands-stack">
                     <BubbleWaveSeparator fromVar="--ctrl-band-base" toVar="--ctrl-band-alt" />
 
@@ -1533,7 +1854,6 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
                     })}
                 </div>
 
-                {/* VECTORSIGMA INTEGRATION STUDIO & MITOUI TABLET SIMULATOR */}
                 <section id="vectorsigma-engine" className="content-layer vs-section-container">
                     <div className="vs-overview-split">
                         <div>
@@ -1542,12 +1862,12 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
                                 VectorSigma<br />
                                 <span className="text-muted">Integration Studio</span>
                             </h2>
-                            <p style={{ color: 'var(--ctrl-text)', fontSize: '1.05rem', lineHeight: 1.65, margin: 0 }}>
+                            <p style={{ color: 'var(--ctrl-text)', fontSize: '1.05rem', lineHeight: 1.65, margin: 0, textAlign: 'justify'}}>
                                 Switch across six production domain integrations below to re-hydrate{' '}
-                                <code>VectorSigma</code> inside the <code>codex</code> tablet canvas, or
-                                inspect the active TypeScript implementation and raw <code>XFormType</code>{' '}
-                                JSON schema. Unlock the tablet to launch <strong>Mito VΣ</strong> or test
-                                companion web apps from the dock.
+                                <code>VectorSigma</code> inside the <code>{vsDisplayMode}</code> tablet
+                                canvas, or inspect the active TypeScript implementation and raw{' '}
+                                <code>XFormType</code> JSON schema. Unlock the tablet to launch{' '}
+                                <strong>Mito VΣ</strong> from the dock.
                             </p>
                         </div>
 
@@ -1574,7 +1894,6 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
                         </div>
                     </div>
 
-                    {/* 6-USE-CASE DYNAMIC INTEGRATION SWITCHER WITH BRAND IMG LOGOS */}
                     <div className="vs-usecase-bar" role="tablist" aria-label="VectorSigma integration use cases">
                         {VECTOR_SIGMA_USE_CASES.map((uc) => (
                             <button
@@ -1586,7 +1905,8 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
                                 onClick={() => handleSelectUseCase(uc.id)}
                             >
                                 <div className="vs-tab-top">
-                                    <img src={uc.logoImg} alt={`${uc.label} icon`} className="vs-tab-logo" />
+                                    <img src={uc.id === 'uav-robotics' ? getUavLogoUri(isDarkMode) : uc.logoImg}
+                                     alt={`${uc.label} icon`} className="vs-tab-logo" />
                                     <span className="vs-tab-proto">{uc.protocolBadge}</span>
                                 </div>
                                 <span className="vs-tab-title">{uc.label}</span>
@@ -1607,7 +1927,7 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
                                 onClick={() => setStudioViewMode('render')}
                             >
                                 <i className="fa-solid fa-tablet-screen-button" />
-                                &nbsp; Tablet Render
+                                &nbsp; Render
                             </button>
                             <button
                                 type="button"
@@ -1628,7 +1948,24 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
                         </div>
                     </div>
 
-                    {/* 3D FLIP TABLET HARDWARE SIMULATOR */}
+                    <div className="vs-displaymode-bar" role="group" aria-label="VectorSigma display mode">
+                        <span className="vs-dm-label">Display Mode</span>
+                        <div className="vs-dm-tabs" role="tablist">
+                            {VS_DISPLAY_MODES.map((mode) => (
+                                <button
+                                    key={mode}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={vsDisplayMode === mode}
+                                    className={`vs-dm-btn ${vsDisplayMode === mode ? 'active' : ''}`}
+                                    onClick={() => handleSelectDisplayMode(mode)}
+                                >
+                                    {mode}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
                     <div className="vs-flip-container">
                         <div className={`vs-flipper ${isInspectorFlipped ? 'show-code' : ''}`}>
                             <div className="vs-face-front">
@@ -1676,12 +2013,13 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
                                                 <div className={`dock-wrapper ${!isUnlocked || isAppOpen ? 'hidden' : ''}`}>
                                                     <button
                                                         type="button"
-                                                        className="dock-icon"
-                                                        style={{ backgroundImage: `url(${devLogoDark})` }}
+                                                        className="dock-icon dock-icon-mito"
                                                         onClick={() => launchDockApp('vectorsigma')}
                                                         title="Launch VectorSigma VΣ"
                                                         aria-label="Launch VectorSigma"
-                                                    />
+                                                    >
+                                                        <BlobLogo width="28px" height="28px" color="#ffffff" />
+                                                    </button>
                                                     <button
                                                         type="button"
                                                         className="dock-icon"
@@ -1748,10 +2086,11 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
                                                         )}
 
                                                         <IPadVectorSigmaCanvas
-                                                            key={`${activeUseCase.id}-${designVariant}`}
+                                                            key={activeUseCase.id}
                                                             useCase={activeUseCase}
                                                             design={designVariant}
-                                                            onDispatched={(msg) => setDispatchToast(msg)}
+                                                            displayMode={vsDisplayMode}
+                                                            onDispatched={handleDispatchedToast}
                                                         />
                                                     </div>
                                                 ) : activeTabletApp ? (
@@ -1774,7 +2113,6 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
                                 </div>
                             </div>
 
-                            {/* BACK: MACOS TSX & XFORM SCHEMA INSPECTOR */}
                             <div className="vs-face-back">
                                 <div className="vs-mac-header">
                                     <div className="vs-mac-dots">
@@ -1866,7 +2204,6 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
                         </div>
                     </div>
 
-                    {/* FINAL CTA */}
                     <div className="final-cta-section" style={{ paddingTop: '24px', paddingBottom: '0' }}>
                         <div className="final-cta-content">
                             <h2 className="massive-heading">
