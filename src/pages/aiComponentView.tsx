@@ -5,8 +5,16 @@ import '../styles/main.scss';
 import '../styles/homePage.scss';
 import '../styles/aiComponents.scss';
 
+type SportelloDesignVariant = 'skeuomorphic' | 'neumorphic' | 'material' | 'outline';
 type BubbleGeometry = 'vanguard' | 'standard' | 'comic';
 type SimViewMode = 'preview' | 'code';
+
+const SPORTELLO_DESIGN_VARIANTS: readonly SportelloDesignVariant[] = [
+    'skeuomorphic',
+    'neumorphic',
+    'material',
+    'outline',
+];
 
 interface SimCitation {
     id: string;
@@ -210,7 +218,10 @@ const AGENT_TOOL_OPTIONS = [
     { id: 'webhook_hmac_guard', label: 'webhook_hmac_guard', description: 'Zero-trust signature validator' },
 ];
 
-const COMPOSITE_JSX_CODE = `import { AISportello } from '@emeraldemperaur/mito-ui';
+const buildCompositeJsxCode = (
+    design: SportelloDesignVariant,
+    bubbleStyle: BubbleGeometry
+): string => `import { AISportello } from '@emeraldemperaur/mito-ui';
 import BlobLogo from './components/DripLogo';
 
 export function EnterpriseRagWorkbench({ darkMode }: { darkMode: boolean }) {
@@ -220,8 +231,8 @@ export function EnterpriseRagWorkbench({ darkMode }: { darkMode: boolean }) {
 
   return (
     <AISportello.Root
-      design="skeuomorphic"
-      bubbleStyle="vanguard"
+      design="${design}"
+      bubbleStyle="${bubbleStyle}"
       darkMode={darkMode}
       provider="vercel-ai"
       endpoint="/api/sportello"
@@ -308,10 +319,13 @@ const renderSimpleMarkdown = (text: string): React.ReactNode[] => {
 };
 
 /* -------------------------------------------------------------------------- */
-/* INTERACTIVE SKEUOMORPHIC AISPORTELLO RAG SIMULATION                        */
+/* INTERACTIVE MULTI-VARIANT AISPORTELLO RAG SIMULATION                       */
 /* -------------------------------------------------------------------------- */
 
-const SportelloRagSimulation: React.FC<{ darkMode: boolean }> = ({ darkMode }) => {
+const SportelloRagSimulation: React.FC<{
+    darkMode: boolean;
+    design: SportelloDesignVariant;
+}> = ({ darkMode, design }) => {
     const [viewMode, setViewMode] = useState<SimViewMode>('preview');
     const [bubbleStyle, setBubbleStyle] = useState<BubbleGeometry>('vanguard');
     const [messages, setMessages] = useState<SimMessage[]>([INITIAL_ASSISTANT_MESSAGE]);
@@ -335,6 +349,11 @@ const SportelloRagSimulation: React.FC<{ darkMode: boolean }> = ({ darkMode }) =
     const viewportRef = useRef<HTMLDivElement | null>(null);
     const timersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
     const manualTakeoverRef = useRef<boolean>(false);
+
+    const compositeJsxCode = useMemo(
+        () => buildCompositeJsxCode(design, bubbleStyle),
+        [design, bubbleStyle]
+    );
 
     const clearAllTimers = useCallback(() => {
         timersRef.current.forEach((t) => clearTimeout(t));
@@ -586,7 +605,7 @@ const SportelloRagSimulation: React.FC<{ darkMode: boolean }> = ({ darkMode }) =
                     time: nowLabel,
                     tokens: 312,
                     content:
-                        `Processed query via **AISportello** (\`skeuomorphic\` variant • \`${bubbleStyle}\` geometry)` +
+                        `Processed query via **AISportello** (\`${design}\` variant • \`${bubbleStyle}\` geometry)` +
                         (currentFiles.length || currentLinks.length
                             ? ` with **${currentFiles.length}** staged file(s) and **${currentLinks.length}** web link(s) serialized into \`<vanguard_system_context>\`.`
                             : `. Connect \`provider="vercel-ai"\`, \`"aws-bedrock"\`, or \`onSendMessage\` to stream live production tokens.`),
@@ -643,9 +662,10 @@ const SportelloRagSimulation: React.FC<{ darkMode: boolean }> = ({ darkMode }) =
 
     const isStreamingNow = isThinking || messages.some((m) => m.isStreaming);
     const logoColor = darkMode ? '#f8fafc' : '#0f172a';
+    const designTitle = design.charAt(0).toUpperCase() + design.slice(1);
 
     return (
-        <div className={`sp-sim-root ${darkMode ? 'is-dark' : 'is-light'}`}>
+        <div className={`sp-sim-root ${darkMode ? 'is-dark' : 'is-light'} design-${design}`}>
             {/* AISportello.Header */}
             <header className="sp-sim-header">
                 <div className="sp-sim-brand">
@@ -733,17 +753,17 @@ const SportelloRagSimulation: React.FC<{ darkMode: boolean }> = ({ darkMode }) =
             {viewMode === 'code' ? (
                 <div className="sp-sim-jsx-pane">
                     <div className="sp-sim-jsx-bar">
-                        <span>AISportello Compound Composition (Skeuomorphic + BlobLogo)</span>
+                        <span>AISportello Compound Composition ({designTitle} + BlobLogo)</span>
                         <button
                             type="button"
                             className="sp-sim-tactile-btn"
-                            onClick={() => handleCopyText(COMPOSITE_JSX_CODE, 'jsx-root')}
+                            onClick={() => handleCopyText(compositeJsxCode, 'jsx-root')}
                         >
                             {copiedToken === 'jsx-root' ? '✓ Copied JSX' : 'Copy JSX'}
                         </button>
                     </div>
                     <pre className="sp-sim-jsx-pre">
-                        <code>{COMPOSITE_JSX_CODE}</code>
+                        <code>{compositeJsxCode}</code>
                     </pre>
                 </div>
             ) : (
@@ -806,7 +826,7 @@ const SportelloRagSimulation: React.FC<{ darkMode: boolean }> = ({ darkMode }) =
                                         {msg.codeSnippet && (
                                             <div className="sp-sim-code-card">
                                                 <div className="sp-sim-code-header">
-                                                    <span>
+                                                    <span className="sp-sim-code-title">
                                                         {msg.codeSnippet.lang.toUpperCase()} • {msg.codeSnippet.filename}
                                                     </span>
                                                     <div className="sp-sim-code-btns">
@@ -1000,7 +1020,7 @@ const SportelloRagSimulation: React.FC<{ darkMode: boolean }> = ({ darkMode }) =
                                 onClick={(e) => e.stopPropagation()}
                             >
                                 <div className="sp-sim-modal-header">
-                                    <div>
+                                    <div style={{ minWidth: 0 }}>
                                         <strong>{inspectedArtifact.label}</strong>
                                         <span className="sp-sim-modal-uri">{inspectedArtifact.uri}</span>
                                     </div>
@@ -1285,11 +1305,19 @@ const NATIVE_AI_PLATFORMS = [
     'Custom AsyncIterable / BFF',
 ];
 
+const AIC_SECTION_JUMPS = [
+    { id: 'aic-workbench', label: 'RAG Workbench', icon: 'fa-solid fa-terminal' },
+    { id: 'aic-composite', label: 'Composite API', icon: 'fa-solid fa-cubes' },
+    { id: 'aic-capabilities', label: 'Capabilities', icon: 'fa-solid fa-shield-halved' },
+    { id: 'aic-ecosystem', label: 'Ecosystem', icon: 'fa-solid fa-plug' },
+] as const;
+
 const AIComponents = ({ darkMode }: { darkMode?: boolean }) => {
     const navigate = useNavigate();
     const [bodyDark, setBodyDark] = useState<boolean>(() =>
         typeof document !== 'undefined' ? !document.body.classList.contains('light-mode') : true
     );
+    const [designVariant, setDesignVariant] = useState<SportelloDesignVariant>('skeuomorphic');
     const [copiedCli, setCopiedCli] = useState<boolean>(false);
 
     useEffect(() => {
@@ -1308,8 +1336,8 @@ const AIComponents = ({ darkMode }: { darkMode?: boolean }) => {
 
     const isDarkMode = darkMode !== undefined ? darkMode : bodyDark;
 
-    const cliSportelloCmd = `# Scaffold a skeuomorphic AISportello RAG console + paired Vercel AI SDK route
-npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCopilot --design skeuomorphic --true-glass`;
+    const cliSportelloCmd = `# Scaffold an AISportello (${designVariant}) RAG console + paired Vercel AI SDK route
+npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCopilot --design ${designVariant} --true-glass`;
 
     const handleCopyCli = () => {
         navigator.clipboard?.writeText(cliSportelloCmd);
@@ -1320,6 +1348,21 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
     return (
         <main className="maison-enterprise-layout">
             <style>{`
+                /* Anchor scroll offset below fixed navbar */
+                #aic-workbench,
+                #aic-composite,
+                #aic-capabilities,
+                #aic-ecosystem {
+                    scroll-margin-top: 92px;
+                }
+
+                /* Ensure full-bleed showcase stacks vertically & includes padding inside 100vw */
+                .aic-page-container > section.aic-showcase-section {
+                    box-sizing: border-box !important;
+                    flex-direction: column !important;
+                    align-items: center !important;
+                }
+
                 /* Hero Pills & Section Eyebrows (Aligned with GettingStarted.tsx) */
                 .aic-pill-row {
                     display: flex;
@@ -1353,6 +1396,89 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     letter-spacing: 0.08em;
                     text-transform: uppercase;
                     color: #888888;
+                }
+
+                /* =========================================================
+                   VARIANT DESIGN TAB SWITCHER RIBBON (ControlsComponents Parity)
+                   ========================================================= */
+                .aic-ribbon-bar {
+                    position: relative;
+                    z-index: 5;
+                    width: 100%;
+                    margin: 0;
+                    padding: 12px 18px;
+                    box-sizing: border-box;
+                    border-radius: 18px;
+                    background: rgba(15, 19, 29, 0.88);
+                    border: 1px solid rgba(255, 255, 255, 0.12);
+                    backdrop-filter: blur(18px);
+                    -webkit-backdrop-filter: blur(18px);
+                    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+                    gap: 14px;
+                }
+                .aic-cat-jumps {
+                    display: flex;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    gap: 8px;
+                }
+                .aic-jump-chip {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 7px;
+                    padding: 7px 13px;
+                    border-radius: 999px;
+                    border: 1px solid transparent;
+                    background: rgba(128, 128, 128, 0.12);
+                    color: #cbd5e1;
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                }
+                .aic-jump-chip i {
+                    color: #818cf8;
+                    font-size: 0.78rem;
+                }
+                .aic-jump-chip:hover {
+                    color: #f8fafc;
+                    border-color: #818cf8;
+                }
+                .aic-variant-switcher {
+                    display: inline-flex;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    gap: 4px;
+                    padding: 4px;
+                    border-radius: 11px;
+                    background: rgba(0, 0, 0, 0.34);
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    box-sizing: border-box;
+                }
+                .aic-variant-btn {
+                    padding: 6px 13px;
+                    border-radius: 8px;
+                    border: none;
+                    background: transparent;
+                    color: #cbd5e1;
+                    font-family: 'Google Sans Code', ui-monospace, monospace;
+                    font-size: 0.76rem;
+                    font-weight: 600;
+                    text-transform: capitalize;
+                    cursor: pointer;
+                    transition: all 0.18s ease;
+                }
+                .aic-variant-btn:hover {
+                    color: #ffffff;
+                }
+                .aic-variant-btn.active {
+                    background: #ffffff;
+                    color: #0f172a;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
                 }
 
                 /* Machined Skeuomorphic Icon Wells across all AIComponents cards */
@@ -1585,7 +1711,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                 .aic-inline-nav:hover { color: #7a73ff; }
 
                 /* =========================================================
-                   AISPORTELLO SKEUOMORPHIC SIMULATION STYLES
+                   AISPORTELLO MULTI-VARIANT SIMULATION STYLES
                    ========================================================= */
                 .aic-sportello-stage {
                     position: relative;
@@ -1594,6 +1720,9 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     max-width: 1060px;
                     margin: 0 auto;
                     min-width: 0;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 20px;
                 }
                 .sp-sim-root, .sp-sim-root *, .sp-sim-root *::before, .sp-sim-root *::after {
                     box-sizing: border-box;
@@ -1607,8 +1736,10 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     border-radius: 22px;
                     overflow: hidden;
                     font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
-                    transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+                    transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease;
                 }
+
+                /* Variant 1 (Default): Skeuomorphic */
                 .sp-sim-root.is-dark {
                     --sp-bg: #10131b;
                     --sp-text: #f8fafc;
@@ -1676,6 +1807,9 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     display: flex;
                     align-items: center;
                     gap: 13px;
+                    min-width: 0;
+                }
+                .sp-sim-titles {
                     min-width: 0;
                 }
                 .sp-sim-logo-well {
@@ -1852,9 +1986,6 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                 .sp-sim-window::-webkit-scrollbar-thumb:hover {
                     background-color: var(--sp-accent) !important;
                 }
-                @media (max-width: 640px) {
-                    .sp-sim-window { height: 450px; padding: 14px; gap: 16px; }
-                }
 
                 @keyframes spBubbleIn {
                     from { opacity: 0; transform: translateY(10px) scale(0.99); }
@@ -1863,11 +1994,9 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                 .sp-sim-msg-row {
                     display: flex;
                     gap: 12px;
+                    min-width: 0;
                     max-width: min(88%, 780px);
                     animation: spBubbleIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-                }
-                @media (max-width: 640px) {
-                    .sp-sim-msg-row { max-width: 96%; }
                 }
                 .sp-sim-msg-row.is-ai { align-self: flex-start; align-items: flex-end; }
                 .sp-sim-msg-row.is-user { align-self: flex-end; align-items: flex-end; }
@@ -2054,6 +2183,8 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     border: 1px solid rgba(255, 255, 255, 0.12);
                     background: #090c14;
                     color: #e2e8f0;
+                    max-width: 100%;
+                    min-width: 0;
                 }
                 .sp-sim-code-header {
                     display: flex;
@@ -2066,8 +2197,15 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     font-family: 'Google Sans Code', ui-monospace, monospace;
                     font-size: 0.68rem;
                     color: #94a3b8;
+                    min-width: 0;
                 }
-                .sp-sim-code-btns { display: flex; gap: 6px; }
+                .sp-sim-code-title {
+                    min-width: 0;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+                .sp-sim-code-btns { display: flex; gap: 6px; flex-shrink: 0; }
                 .sp-sim-code-btns button {
                     background: rgba(255, 255, 255, 0.08);
                     border: 1px solid rgba(255, 255, 255, 0.15);
@@ -2085,6 +2223,8 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                 .sp-sim-code-pre {
                     margin: 0;
                     padding: 12px;
+                    width: 100%;
+                    max-width: 100%;
                     overflow-x: auto;
                     font-family: 'Google Sans Code', ui-monospace, monospace;
                     font-size: 0.78rem;
@@ -2143,6 +2283,8 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                 .sp-sim-citation-chip {
                     display: inline-flex;
                     align-items: stretch;
+                    max-width: 100%;
+                    min-width: 0;
                     border-radius: 9px;
                     border: 1px solid var(--sp-border);
                     background: rgba(128, 128, 128, 0.09);
@@ -2157,6 +2299,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     display: inline-flex;
                     align-items: center;
                     gap: 6px;
+                    min-width: 0;
                     padding: 5px 9px;
                     border: none;
                     background: none;
@@ -2164,6 +2307,12 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     font-family: 'Google Sans Code', ui-monospace, monospace;
                     font-size: 0.71rem;
                     cursor: pointer;
+                }
+                .sp-sim-cit-name {
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                    min-width: 0;
                 }
                 .sp-sim-cit-idx {
                     display: inline-flex;
@@ -2177,8 +2326,9 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     color: #ffffff;
                     font-size: 0.63rem;
                     font-weight: 700;
+                    flex-shrink: 0;
                 }
-                .sp-sim-cit-score { opacity: 0.68; font-size: 0.65rem; }
+                .sp-sim-cit-score { opacity: 0.68; font-size: 0.65rem; flex-shrink: 0; }
                 .sp-sim-cit-dl {
                     border: none;
                     border-left: 1px solid var(--sp-border);
@@ -2187,6 +2337,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     padding: 0 8px;
                     cursor: pointer;
                     font-size: 0.74rem;
+                    flex-shrink: 0;
                 }
                 .sp-sim-cit-dl:hover { background: var(--sp-accent); color: #ffffff; }
 
@@ -2233,7 +2384,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     font-size: 0.76rem;
                     color: var(--sp-muted);
                 }
-                .sp-sim-dots { display: inline-flex; gap: 3px; }
+                .sp-sim-dots { display: inline-flex; gap: 3px; flex-shrink: 0; }
                 .sp-sim-dots i {
                     width: 5px;
                     height: 5px;
@@ -2266,7 +2417,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     box-shadow: 0 0 8px #10b981;
                     flex-shrink: 0;
                 }
-                .sp-sim-activity-meta { display: flex; flex-direction: column; gap: 2px; }
+                .sp-sim-activity-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
                 .sp-sim-activity-meta strong { color: var(--sp-accent); }
                 .sp-sim-activity-meta span { color: var(--sp-muted); }
 
@@ -2312,7 +2463,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     color: #94a3b8;
                     margin-top: 2px;
                 }
-                .sp-sim-modal-actions { display: flex; gap: 6px; }
+                .sp-sim-modal-actions { display: flex; gap: 6px; flex-shrink: 0; }
                 .sp-sim-modal-pre {
                     margin: 0;
                     padding: 16px;
@@ -2353,7 +2504,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     color: #a5b4fc;
                 }
 
-                /* TerminalConsole (Skeuomorphic Dock) */
+                /* TerminalConsole Dock */
                 .sp-sim-console {
                     position: relative;
                     z-index: 10;
@@ -2412,7 +2563,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     justify-content: center;
                     gap: 6px;
                     cursor: pointer;
-                    transition: border-color 0.15s ease, color 0.15s ease;
+                    transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
                 }
                 .sp-sim-root.is-light .sp-sim-dock-btn {
                     background: linear-gradient(180deg, #ffffff 0%, #e7ecf4 100%);
@@ -2447,9 +2598,6 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     font-family: 'Google Sans Code', ui-monospace, monospace;
                     font-size: 0.68rem;
                     color: var(--sp-accent);
-                }
-                @media (max-width: 640px) {
-                    .sp-sim-context-armed { width: 100%; margin-left: 0; }
                 }
 
                 /* Console Popovers */
@@ -2548,7 +2696,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     cursor: pointer;
                 }
 
-                /* Recessed Skeuomorphic Input Well & Keycap */
+                /* Prompt Input Row */
                 .sp-sim-input-row {
                     display: flex;
                     align-items: center;
@@ -2557,6 +2705,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                 .sp-sim-input {
                     flex: 1;
                     min-width: 0;
+                    width: 100%;
                     height: 44px;
                     padding: 0 14px;
                     border-radius: 12px;
@@ -2595,13 +2744,604 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     box-shadow:
                         inset 0 1px 0 rgba(255, 255, 255, 0.32),
                         0 6px 16px rgba(94, 92, 230, 0.36);
-                    transition: transform 0.15s ease, opacity 0.2s ease;
+                    transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
                 }
                 .sp-sim-send-btn:hover:not(:disabled) { transform: translateY(-1px); }
                 .sp-sim-send-btn:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
                 .sp-sim-send-btn.is-stop {
                     background: linear-gradient(180deg, #f87171 0%, #ef4444 100%);
                     box-shadow: 0 6px 14px rgba(239, 68, 68, 0.35);
+                }
+
+                /* =========================================================
+                   AISPORTELLO.TSX PARITY: NEUMORPHIC, MATERIAL & OUTLINE
+                   ========================================================= */
+
+                /* Variant 2: Neumorphic */
+                .sp-sim-root.is-dark.design-neumorphic {
+                    --sp-bg: #161a24;
+                    --sp-env-bg: #161a24;
+                    --sp-shadow-dark: #0b0d13;
+                    --sp-shadow-light: #222837;
+                    --sp-ai-bg: #161a24;
+                    --sp-ai-solid: #161a24;
+                    --sp-border: rgba(255, 255, 255, 0.06);
+                    background-color: var(--sp-env-bg);
+                    background-image: none;
+                    border-radius: 26px;
+                    border: 1px solid rgba(255, 255, 255, 0.06);
+                    box-shadow: 10px 10px 22px rgba(0, 0, 0, 0.58), -8px -8px 18px rgba(255, 255, 255, 0.04);
+                }
+                .sp-sim-root.is-light.design-neumorphic {
+                    --sp-bg: #e4ebf5;
+                    --sp-env-bg: #e4ebf5;
+                    --sp-shadow-dark: #c3cad6;
+                    --sp-shadow-light: #ffffff;
+                    --sp-ai-bg: #e4ebf5;
+                    --sp-ai-solid: #e4ebf5;
+                    --sp-border: rgba(15, 23, 42, 0.09);
+                    background-color: var(--sp-env-bg);
+                    background-image: none;
+                    border-radius: 26px;
+                    border: 1px solid rgba(255, 255, 255, 0.78);
+                    box-shadow: 10px 10px 22px rgba(163, 177, 198, 0.55), -10px -10px 22px rgba(255, 255, 255, 0.9);
+                }
+                .sp-sim-root.design-neumorphic .sp-sim-header,
+                .sp-sim-root.design-neumorphic .sp-sim-console {
+                    background: var(--sp-env-bg);
+                    border-color: transparent;
+                }
+                .sp-sim-root.design-neumorphic .sp-sim-logo-well,
+                .sp-sim-root.design-neumorphic .sp-sim-avatar.is-ai {
+                    background: var(--sp-env-bg);
+                    border: 1px solid var(--sp-border);
+                    box-shadow: 3px 3px 7px var(--sp-shadow-dark), -3px -3px 7px var(--sp-shadow-light);
+                }
+                .sp-sim-root.design-neumorphic .sp-sim-msg-row.bstyle-vanguard .sp-sim-avatar {
+                    border: 2px solid var(--sp-accent);
+                }
+                .sp-sim-root.design-neumorphic .sp-sim-window {
+                    width: auto;
+                    margin: 12px 16px 0 16px;
+                    border-radius: 18px;
+                    background: var(--sp-env-bg);
+                    box-shadow:
+                        inset 5px 5px 11px var(--sp-shadow-dark),
+                        inset -5px -5px 11px var(--sp-shadow-light);
+                }
+                .sp-sim-root.design-neumorphic .sp-sim-window::-webkit-scrollbar-track {
+                    background: rgba(0, 0, 0, 0.04) !important;
+                    border-radius: 999px;
+                    box-shadow: inset 1px 1px 2px var(--sp-shadow-dark);
+                }
+                .sp-sim-root.design-neumorphic .sp-sim-msg-row.is-ai .sp-sim-bubble,
+                .sp-sim-root.design-neumorphic .sp-sim-thinking-pill {
+                    background: var(--sp-env-bg);
+                    border-color: var(--sp-border);
+                    box-shadow: 5px 5px 11px var(--sp-shadow-dark), -5px -5px 11px var(--sp-shadow-light);
+                }
+                .sp-sim-root.design-neumorphic .sp-sim-msg-row.bstyle-vanguard.is-ai .sp-sim-bubble {
+                    border-top: 2px solid var(--sp-accent);
+                }
+                .sp-sim-root.design-neumorphic .sp-sim-token-pill,
+                .sp-sim-root.design-neumorphic .sp-sim-segmented {
+                    background: var(--sp-env-bg);
+                    border-color: transparent;
+                    box-shadow:
+                        inset 2px 2px 5px var(--sp-shadow-dark),
+                        inset -2px -2px 5px var(--sp-shadow-light);
+                }
+                .sp-sim-root.design-neumorphic .sp-sim-seg-btn.active {
+                    background: var(--sp-env-bg);
+                    color: var(--sp-accent);
+                    box-shadow: 2px 2px 5px var(--sp-shadow-dark), -2px -2px 5px var(--sp-shadow-light);
+                }
+                .sp-sim-root.design-neumorphic .sp-sim-tactile-btn,
+                .sp-sim-root.design-neumorphic .sp-sim-dock-btn {
+                    background: var(--sp-env-bg);
+                    border: none;
+                    box-shadow: 3px 3px 6px var(--sp-shadow-dark), -3px -3px 6px var(--sp-shadow-light);
+                }
+                .sp-sim-root.design-neumorphic .sp-sim-dock-btn.active,
+                .sp-sim-root.design-neumorphic .sp-sim-dock-btn:active,
+                .sp-sim-root.design-neumorphic .sp-sim-tactile-btn:active {
+                    color: var(--sp-accent);
+                    box-shadow:
+                        inset 2px 2px 4px var(--sp-shadow-dark),
+                        inset -2px -2px 4px var(--sp-shadow-light);
+                }
+                .sp-sim-root.design-neumorphic .sp-sim-input {
+                    background: var(--sp-env-bg);
+                    border-color: transparent;
+                    box-shadow:
+                        inset 3px 3px 7px var(--sp-shadow-dark),
+                        inset -3px -3px 7px var(--sp-shadow-light);
+                }
+                .sp-sim-root.design-neumorphic .sp-sim-input:focus {
+                    border-color: var(--sp-accent);
+                }
+                .sp-sim-root.design-neumorphic .sp-sim-send-btn {
+                    background: var(--sp-accent);
+                    border: none;
+                }
+
+                /* Variant 3: Material */
+                .sp-sim-root.is-dark.design-material {
+                    --sp-bg: #0d1017;
+                    --sp-ai-bg: rgba(30, 35, 48, 0.82);
+                    --sp-ai-solid: #1b202e;
+                    --sp-border: rgba(255, 255, 255, 0.11);
+                    background-color: var(--sp-bg);
+                    background-image: none;
+                    border: 1px solid var(--sp-border);
+                    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+                }
+                .sp-sim-root.is-light.design-material {
+                    --sp-bg: #ffffff;
+                    --sp-ai-bg: #f8fafc;
+                    --sp-ai-solid: #f8fafc;
+                    --sp-border: rgba(15, 23, 42, 0.1);
+                    background-color: var(--sp-bg);
+                    background-image: none;
+                    border: 1px solid var(--sp-border);
+                    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.1);
+                }
+                .sp-sim-root.design-material .sp-sim-header,
+                .sp-sim-root.design-material .sp-sim-console {
+                    background: color-mix(in srgb, var(--sp-bg) 88%, transparent);
+                    backdrop-filter: blur(14px);
+                }
+                .sp-sim-root.design-material .sp-sim-logo-well,
+                .sp-sim-root.design-material .sp-sim-avatar.is-ai {
+                    background: rgba(128, 128, 128, 0.08);
+                    border: 1px solid var(--sp-border);
+                    box-shadow: none;
+                }
+                .sp-sim-root.design-material .sp-sim-msg-row.bstyle-vanguard .sp-sim-avatar {
+                    border: 2px solid var(--sp-accent);
+                }
+                .sp-sim-root.design-material .sp-sim-token-pill,
+                .sp-sim-root.design-material .sp-sim-segmented {
+                    background: rgba(128, 128, 128, 0.08);
+                    border: 1px solid var(--sp-border);
+                    box-shadow: none;
+                }
+                .sp-sim-root.design-material .sp-sim-seg-btn.active {
+                    background: var(--sp-accent);
+                    color: #ffffff;
+                    box-shadow: 0 2px 6px color-mix(in srgb, var(--sp-accent) 32%, transparent);
+                }
+                .sp-sim-root.design-material .sp-sim-tactile-btn,
+                .sp-sim-root.design-material .sp-sim-dock-btn {
+                    background: rgba(128, 128, 128, 0.07);
+                    border: 1px solid var(--sp-border);
+                    box-shadow: none;
+                }
+                .sp-sim-root.design-material .sp-sim-dock-btn:hover,
+                .sp-sim-root.design-material .sp-sim-dock-btn.active,
+                .sp-sim-root.design-material .sp-sim-tactile-btn:hover {
+                    background: color-mix(in srgb, var(--sp-accent) 12%, transparent);
+                    border-color: var(--sp-accent);
+                    color: var(--sp-accent);
+                }
+                .sp-sim-root.design-material .sp-sim-bubble {
+                    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+                }
+                .sp-sim-root.is-dark.design-material .sp-sim-bubble {
+                    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
+                }
+                .sp-sim-root.design-material .sp-sim-input {
+                    background: rgba(128, 128, 128, 0.05);
+                    box-shadow: none;
+                }
+                .sp-sim-root.design-material .sp-sim-input:focus {
+                    border-color: var(--sp-accent);
+                    box-shadow: 0 0 0 3px color-mix(in srgb, var(--sp-accent) 20%, transparent);
+                }
+                .sp-sim-root.design-material .sp-sim-send-btn {
+                    background: var(--sp-accent);
+                    border: none;
+                    box-shadow: 0 4px 12px color-mix(in srgb, var(--sp-accent) 28%, transparent);
+                }
+
+                /* Variant 4: Outline */
+                .sp-sim-root.is-dark.design-outline {
+                    --sp-bg: #0b0d14;
+                    --sp-ai-bg: #0b0d14;
+                    --sp-ai-solid: #0b0d14;
+                    --sp-border: rgba(255, 255, 255, 0.2);
+                    background-color: var(--sp-bg);
+                    background-image: none;
+                    border: 1.5px solid var(--sp-border);
+                    box-shadow: none;
+                }
+                .sp-sim-root.is-light.design-outline {
+                    --sp-bg: #ffffff;
+                    --sp-ai-bg: #ffffff;
+                    --sp-ai-solid: #ffffff;
+                    --sp-border: rgba(15, 23, 42, 0.2);
+                    background-color: var(--sp-bg);
+                    background-image: none;
+                    border: 1.5px solid var(--sp-border);
+                    box-shadow: none;
+                }
+                .sp-sim-root.design-outline .sp-sim-header,
+                .sp-sim-root.design-outline .sp-sim-console {
+                    background: transparent;
+                    border-width: 1.5px;
+                }
+                .sp-sim-root.design-outline .sp-sim-window {
+                    background: transparent;
+                }
+                .sp-sim-root.design-outline .sp-sim-logo-well,
+                .sp-sim-root.design-outline .sp-sim-avatar.is-ai {
+                    background: var(--sp-bg);
+                    border: 1.5px solid var(--sp-border);
+                    box-shadow: none;
+                }
+                .sp-sim-root.design-outline .sp-sim-avatar.is-user {
+                    background: var(--sp-bg);
+                    color: var(--sp-accent);
+                    border: 1.5px solid var(--sp-accent);
+                    box-shadow: none;
+                }
+                .sp-sim-root.design-outline .sp-sim-msg-row.bstyle-vanguard .sp-sim-avatar {
+                    border: 2px solid var(--sp-accent);
+                }
+                .sp-sim-root.design-outline .sp-sim-token-pill,
+                .sp-sim-root.design-outline .sp-sim-segmented,
+                .sp-sim-root.design-outline .sp-sim-tactile-btn,
+                .sp-sim-root.design-outline .sp-sim-dock-btn {
+                    background: transparent;
+                    border: 1.5px solid var(--sp-border);
+                    box-shadow: none;
+                }
+                .sp-sim-root.design-outline .sp-sim-seg-btn.active {
+                    background: transparent;
+                    color: var(--sp-accent);
+                    box-shadow: inset 0 0 0 1.5px var(--sp-accent);
+                }
+                .sp-sim-root.design-outline .sp-sim-dock-btn:hover,
+                .sp-sim-root.design-outline .sp-sim-dock-btn.active,
+                .sp-sim-root.design-outline .sp-sim-tactile-btn:hover {
+                    border-color: var(--sp-accent);
+                    color: var(--sp-accent);
+                }
+                .sp-sim-root.design-outline .sp-sim-bubble,
+                .sp-sim-root.design-outline .sp-sim-thinking-pill {
+                    background: var(--sp-bg);
+                    border: 1.5px solid var(--sp-border);
+                    box-shadow: none;
+                }
+                .sp-sim-root.design-outline .sp-sim-msg-row.is-user .sp-sim-bubble {
+                    background: color-mix(in srgb, var(--sp-accent) 12%, var(--sp-bg));
+                    color: var(--sp-text);
+                    border: 1.5px solid var(--sp-accent);
+                    box-shadow: none;
+                }
+                .sp-sim-root.design-outline .sp-sim-msg-row.bstyle-vanguard.is-ai .sp-sim-bubble,
+                .sp-sim-root.design-outline .sp-sim-msg-row.bstyle-vanguard.is-user .sp-sim-bubble {
+                    border-top: 2px solid var(--sp-accent);
+                }
+                .sp-sim-root.design-outline .sp-sim-msg-row.bstyle-comic.is-user .sp-sim-bubble::before {
+                    background: color-mix(in srgb, var(--sp-accent) 12%, var(--sp-bg));
+                    border-right: 1.5px solid var(--sp-accent);
+                    border-top: 1.5px solid var(--sp-accent);
+                }
+                .sp-sim-root.design-outline .sp-sim-msg-row.is-user .sp-sim-mini-pill {
+                    background: color-mix(in srgb, var(--sp-accent) 16%, transparent);
+                    border: 1px solid color-mix(in srgb, var(--sp-accent) 38%, transparent);
+                    color: var(--sp-text);
+                }
+                .sp-sim-root.design-outline .sp-sim-input {
+                    background: transparent;
+                    border: 1.5px solid var(--sp-border);
+                    box-shadow: none;
+                }
+                .sp-sim-root.design-outline .sp-sim-input:focus {
+                    border-color: var(--sp-accent);
+                }
+                .sp-sim-root.design-outline .sp-sim-send-btn {
+                    background: transparent;
+                    color: var(--sp-accent);
+                    border: 1.5px solid var(--sp-accent);
+                    box-shadow: none;
+                }
+                .sp-sim-root.design-outline .sp-sim-send-btn:hover:not(:disabled) {
+                    background: var(--sp-accent);
+                    color: #ffffff;
+                }
+                .sp-sim-root.design-outline .sp-sim-send-btn.is-stop {
+                    background: transparent;
+                    color: #ef4444;
+                    border-color: #ef4444;
+                }
+
+                /* =========================================================
+                   MOBILE-ONLY VIEWPORT CONTAINMENT (<= 640px)
+                   ========================================================= */
+                @media (max-width: 640px) {
+                    main.maison-enterprise-layout {
+                        overflow-x: clip;
+                    }
+                    main.maison-enterprise-layout .aic-page-container {
+                        box-sizing: border-box !important;
+                        width: 100% !important;
+                        max-width: 100% !important;
+                        padding-left: 14px !important;
+                        padding-right: 14px !important;
+                    }
+                    /* Neutralize full-bleed 100vw / left: 50% / -50vw breakout on mobile */
+                    main.maison-enterprise-layout .aic-page-container > section.aic-showcase-section {
+                        box-sizing: border-box !important;
+                        position: relative !important;
+                        left: 0 !important;
+                        right: 0 !important;
+                        inset-inline: 0 !important;
+                        transform: none !important;
+                        width: 100% !important;
+                        max-width: 100% !important;
+                        margin-left: 0 !important;
+                        margin-right: 0 !important;
+                        padding-left: 4px !important;
+                        padding-right: 4px !important;
+                        overflow-x: hidden !important;
+                    }
+                    main.maison-enterprise-layout .aic-sportello-stage {
+                        box-sizing: border-box !important;
+                        width: 100% !important;
+                        max-width: 100% !important;
+                        margin: 0 auto !important;
+                        padding: 0 !important;
+                        gap: 14px;
+                    }
+                    .aic-meta-pill {
+                        max-width: 100%;
+                        text-align: center;
+                    }
+                    .aic-value-card {
+                        padding: 26px 22px;
+                    }
+
+                    /* Mobile Ribbon Bar & 2x2 Variant Grid */
+                    .aic-ribbon-bar {
+                        padding: 10px 12px;
+                        border-radius: 16px;
+                        gap: 10px;
+                    }
+                    .aic-cat-jumps {
+                        width: 100%;
+                        gap: 6px;
+                    }
+                    .aic-jump-chip {
+                        padding: 5px 10px;
+                        font-size: 0.73rem;
+                    }
+                    .aic-variant-switcher {
+                        width: 100%;
+                        display: grid;
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                        gap: 4px;
+                    }
+                    .aic-variant-btn {
+                        width: 100%;
+                        text-align: center;
+                        padding: 6px 8px;
+                        font-size: 0.72rem;
+                    }
+
+                    .sp-sim-root {
+                        width: 100%;
+                        max-width: 100%;
+                        border-radius: 18px;
+                    }
+                    .sp-sim-root.is-dark.design-skeuomorphic {
+                        box-shadow:
+                            inset 0 1px 1px rgba(255, 255, 255, 0.16),
+                            0 0 0 3px rgba(0, 0, 0, 0.35),
+                            0 20px 44px rgba(0, 0, 0, 0.62);
+                    }
+                    .sp-sim-root.is-light.design-skeuomorphic {
+                        box-shadow:
+                            inset 0 1px 1px rgba(255, 255, 255, 0.95),
+                            0 0 0 3px rgba(15, 23, 42, 0.04),
+                            0 18px 38px rgba(15, 23, 42, 0.13);
+                    }
+                    .sp-sim-root.is-dark.design-neumorphic {
+                        border-radius: 20px;
+                        box-shadow: 5px 5px 14px rgba(0, 0, 0, 0.55), -4px -4px 12px rgba(255, 255, 255, 0.035);
+                    }
+                    .sp-sim-root.is-light.design-neumorphic {
+                        border-radius: 20px;
+                        box-shadow: 5px 5px 14px rgba(163, 177, 198, 0.5), -4px -4px 12px rgba(255, 255, 255, 0.85);
+                    }
+                    .sp-sim-root.design-neumorphic .sp-sim-window {
+                        margin: 8px 10px 0 10px;
+                        border-radius: 14px;
+                    }
+
+                    .sp-sim-header {
+                        padding: 12px 13px;
+                        gap: 10px;
+                    }
+                    .sp-sim-brand {
+                        gap: 10px;
+                        width: 100%;
+                    }
+                    .sp-sim-logo-well {
+                        width: 36px;
+                        height: 36px;
+                    }
+                    .sp-sim-title {
+                        font-size: 0.95rem;
+                    }
+                    .sp-sim-subtitle {
+                        font-size: 0.7rem;
+                        overflow-wrap: anywhere;
+                    }
+                    .sp-sim-header-actions {
+                        width: 100%;
+                        gap: 5px;
+                    }
+                    .sp-sim-token-pill {
+                        font-size: 0.66rem;
+                        padding: 3px 7px;
+                    }
+                    .sp-sim-seg-btn {
+                        font-size: 0.65rem;
+                        padding: 4px 7px;
+                    }
+                    .sp-sim-tactile-btn {
+                        font-size: 0.66rem;
+                        padding: 4px 8px;
+                    }
+
+                    .sp-sim-window {
+                        height: 430px;
+                        padding: 14px 12px;
+                        gap: 15px;
+                    }
+                    .sp-sim-msg-row {
+                        max-width: 95%;
+                        gap: 8px;
+                    }
+                    .sp-sim-avatar {
+                        width: 30px;
+                        height: 30px;
+                        border-radius: 10px;
+                    }
+                    .sp-sim-bubble {
+                        max-width: 100%;
+                        padding: 12px 13px;
+                        border-radius: 15px;
+                    }
+                    .sp-sim-msg-row.bstyle-vanguard .sp-sim-avatar {
+                        width: 32px;
+                        height: 32px;
+                        margin-top: -8px;
+                    }
+                    .sp-sim-msg-row.bstyle-vanguard.is-ai .sp-sim-avatar {
+                        margin-right: -10px;
+                    }
+                    .sp-sim-msg-row.bstyle-vanguard.is-user .sp-sim-avatar {
+                        margin-left: -10px;
+                    }
+                    .sp-sim-msg-row.bstyle-vanguard.is-ai .sp-sim-bubble {
+                        padding-left: 18px;
+                    }
+                    .sp-sim-msg-row.bstyle-vanguard.is-user .sp-sim-bubble {
+                        padding-right: 18px;
+                    }
+                    .sp-sim-p {
+                        font-size: 0.86rem;
+                        line-height: 1.55;
+                    }
+                    .sp-sim-inline-code {
+                        overflow-wrap: anywhere;
+                        word-break: break-word;
+                    }
+                    .sp-sim-mini-pill {
+                        max-width: 100%;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                    }
+                    .sp-sim-code-header {
+                        flex-wrap: wrap;
+                    }
+                    .sp-sim-code-pre {
+                        padding: 10px;
+                        font-size: 0.72rem;
+                    }
+                    .sp-sim-thinking-stack {
+                        margin-left: 6px;
+                        max-width: calc(100% - 6px);
+                    }
+                    .sp-sim-thinking-pill,
+                    .sp-sim-activity-card {
+                        max-width: 100%;
+                    }
+                    .sp-sim-activity-meta {
+                        overflow-wrap: anywhere;
+                    }
+                    .sp-sim-modal-backdrop {
+                        padding: 12px;
+                    }
+                    .sp-sim-modal-header {
+                        flex-wrap: wrap;
+                    }
+                    .sp-sim-modal-uri {
+                        overflow-wrap: anywhere;
+                    }
+                    .sp-sim-jsx-pane {
+                        height: 460px;
+                    }
+                    .sp-sim-jsx-bar {
+                        flex-wrap: wrap;
+                        padding: 10px 12px;
+                        font-size: 0.7rem;
+                    }
+                    .sp-sim-jsx-pre {
+                        padding: 14px;
+                        font-size: 0.73rem;
+                    }
+
+                    .sp-sim-console {
+                        padding: 11px 12px 13px;
+                        gap: 8px;
+                    }
+                    .sp-sim-dock-toolbar {
+                        position: relative;
+                        gap: 5px;
+                    }
+                    .sp-sim-popover-wrap {
+                        position: static;
+                    }
+                    .sp-sim-popover,
+                    .sp-sim-popover.is-links {
+                        left: 0;
+                        right: 0;
+                        width: auto;
+                        max-width: 100%;
+                    }
+                    .sp-sim-dock-btn {
+                        height: 30px;
+                        min-width: 30px;
+                        font-size: 0.66rem;
+                        padding: 0 7px;
+                        gap: 5px;
+                    }
+                    .sp-sim-dock-btn.is-pill {
+                        padding: 0 8px;
+                    }
+                    .sp-sim-dock-btn.is-pill span {
+                        max-width: 106px;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                    }
+                    .sp-sim-context-armed {
+                        width: 100%;
+                        margin-left: 0;
+                        font-size: 0.65rem;
+                    }
+                    .sp-sim-input-row {
+                        gap: 8px;
+                    }
+                    /* 16px prevents iOS Safari automatic zoom-in on focus */
+                    .sp-sim-input,
+                    .sp-sim-links-add input {
+                        font-size: 16px;
+                    }
+                    .sp-sim-input {
+                        height: 42px;
+                        padding: 0 11px;
+                    }
+                    .sp-sim-send-btn {
+                        height: 42px;
+                        min-width: 44px;
+                        padding: 0 12px;
+                    }
                 }
 
                 @media (max-width: 600px) {
@@ -2612,8 +3352,39 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                 }
 
                 /* =========================================================
-                   LIGHT MODE OVERRIDES (BRUSHED SILVER SKEUOMORPHIC WELLS)
+                   LIGHT MODE OVERRIDES (RIBBON & SKEUOMORPHIC WELLS)
                    ========================================================= */
+                body.light-mode .aic-ribbon-bar {
+                    background: rgba(255, 255, 255, 0.94);
+                    border-color: rgba(15, 23, 42, 0.12);
+                    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+                }
+                body.light-mode .aic-jump-chip {
+                    background: rgba(15, 23, 42, 0.05);
+                    color: #334155;
+                }
+                body.light-mode .aic-jump-chip i {
+                    color: #4f46e5;
+                }
+                body.light-mode .aic-jump-chip:hover {
+                    color: #0f172a;
+                    border-color: #4f46e5;
+                }
+                body.light-mode .aic-variant-switcher {
+                    background: #e2e8f0;
+                    border-color: rgba(15, 23, 42, 0.08);
+                }
+                body.light-mode .aic-variant-btn {
+                    color: #334155;
+                }
+                body.light-mode .aic-variant-btn:hover {
+                    color: #0f172a;
+                }
+                body.light-mode .aic-variant-btn.active {
+                    background: #0f172a;
+                    color: #ffffff;
+                }
+
                 body.light-mode .aic-meta-pill {
                     color: #333333;
                     background: rgba(0, 0, 0, 0.03);
@@ -2738,16 +3509,56 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     </div>
                 </section>
 
-                {/* INTERACTIVE AISPORTELLO SKEUOMORPHIC RAG SIMULATION */}
-                <section className="aic-showcase-section">
+                {/* VARIANT SWITCHER RIBBON + INTERACTIVE AISPORTELLO RAG SIMULATION */}
+                <section id="aic-workbench" className="aic-showcase-section">
                     <div className="showcase-sliding-bg"></div>
+
                     <div className="aic-sportello-stage">
-                        <SportelloRagSimulation darkMode={isDarkMode} />
+                        <div className="aic-ribbon-bar">
+                            <div className="aic-cat-jumps" role="navigation" aria-label="AI component sections">
+                                {AIC_SECTION_JUMPS.map((sec) => (
+                                    <button
+                                        key={sec.id}
+                                        type="button"
+                                        className="aic-jump-chip"
+                                        onClick={() =>
+                                            document
+                                                .getElementById(sec.id)
+                                                ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                                        }
+                                    >
+                                        <i className={sec.icon} aria-hidden="true" />
+                                        <span>{sec.label}</span>
+                                    </button>
+                                ))}
+                            </div>
+
+                            <div
+                                className="aic-variant-switcher"
+                                role="tablist"
+                                aria-label="Select AISportello design variant"
+                            >
+                                {SPORTELLO_DESIGN_VARIANTS.map((v) => (
+                                    <button
+                                        key={v}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={designVariant === v}
+                                        className={`aic-variant-btn ${designVariant === v ? 'active' : ''}`}
+                                        onClick={() => setDesignVariant(v)}
+                                    >
+                                        {v}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        <SportelloRagSimulation darkMode={isDarkMode} design={designVariant} />
                     </div>
                 </section>
 
                 {/* SECTION 1: COMPOSITE STRUCTURE & EXTENSIBILITY FOR VANGUARD DX */}
-                <section className="aic-spotlight-section">
+                <section id="aic-composite" className="aic-spotlight-section">
                     <div className="spotlight-header">
                         <span className="spotlight-badge">01 / Composite Architecture</span>
                         <h2 className="display-heading" style={{ fontSize: '2.5rem', marginBottom: '16px' }}>
@@ -2829,7 +3640,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     </div>
                 </section>
 
-                <section className="aic-bordered-section">
+                <section id="aic-capabilities" className="aic-bordered-section">
                     <div style={{ textAlign: 'center', maxWidth: '880px', margin: '0 auto' }}>
                         <span className="aic-eyebrow">02 / Built-In Production Plumbing</span>
                         <h2 className="display-heading" style={{ fontSize: '2.5rem', marginBottom: '16px' }}>
@@ -2847,7 +3658,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                                 <i className="fa-solid fa-file-shield"></i>
                             </div>
                             <h3>Hidden System Context Injection</h3>
-                            <p style={{textAlign: 'justify'}}>
+                            <p style={{ textAlign: 'justify' }}>
                                 Extracts text from staged local files (with <code>maxFileSizeMB</code> guards or custom{' '}
                                 <code>onUploadFiles</code> pipelines) and validates web URLs, serializing them into customizable hidden{' '}
                                 <code>&lt;vanguard_system_context&gt;</code> prompt blocks while keeping visible chat bubbles clean.
@@ -2859,7 +3670,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                                 <i className="fa-solid fa-user-check"></i>
                             </div>
                             <h3>Human-in-the-Loop (HITL) Tool Gates</h3>
-                            <p style={{textAlign: 'justify'}}>
+                            <p style={{ textAlign: 'justify' }}>
                                 Automatically intercepts extensible <code>&lt;vanguard_auth_request&gt;</code> tags in assistant responses to render
                                 inline <strong>Approve / Deny</strong> authorization controls wired to <code>onToolApproval</code> before
                                 undertaking critical actions.
@@ -2871,7 +3682,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                                 <i className="fa-solid fa-rotate"></i>
                             </div>
                             <h3>Session Persistence &amp; Transcript Export</h3>
-                            <p style={{textAlign: 'justify'}}>
+                            <p style={{ textAlign: 'justify' }}>
                                 Rehydrates multi-turn histories and armed URLs automatically via <code>persistKey</code>, forwards{' '}
                                 <code>ephemeralSecrets</code> without persisting credentials, and exports clean Markdown or JSON transcripts
                                 in one click.
@@ -2883,7 +3694,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                                 <i className="fa-solid fa-swatchbook"></i>
                             </div>
                             <h3>Luminance-Guarded Multi-Variant Surfaces</h3>
-                            <p style={{textAlign: 'justify'}}>
+                            <p style={{ textAlign: 'justify' }}>
                                 Switch seamlessly across <code>skeuomorphic</code>, <code>neumorphic</code>, <code>material</code>, and{' '}
                                 <code>outline</code> variants plus <code>trueGlass</code> optics calibrated dynamically against parent
                                 surfaces via luminance math and <code>GlobalUIProvider</code>.
@@ -2892,7 +3703,7 @@ npx @emeraldemperaur/mito-ui sportello --platform vercel-ai --feature SecurityCo
                     </div>
                 </section>
 
-                <section className="aic-bordered-section aic-platform-split">
+                <section id="aic-ecosystem" className="aic-bordered-section aic-platform-split">
                     <div className="aic-platform-left">
                         <span className="aic-eyebrow">03 / Ecosystem Compatibility</span>
                         <h2 className="display-heading" style={{ fontSize: '2.5rem' }}>

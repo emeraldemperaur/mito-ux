@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@emeraldemperaur/mito-ui": "^2.1.9",
+    "@emeraldemperaur/mito-ui": "^2.1.10",
     "@radix-ui/themes": "^3.2.1",
     "@types/pug": "^2.0.10",
     "babel-plugin-transform-react-pug": "^7.0.1",

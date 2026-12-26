@@ -999,15 +999,12 @@ const ControlShowcaseCell = memo(
                     return (
                         <div className="ctrl-fab-anchor">
                             <MitoFAB
-                                alias="quickScaffoldFab"
                                 design={design}
-                                variant={design}
                                 darkMode={darkMode}
-                                isDarkMode={darkMode}
                                 offset={0}
                                 {...resolvedBtnPalette}
                                 icon={isSimulating && tick % 2 === 1 ? <SparkleSvg /> : <PlusSvg />}
-                                aria-label="Quick Scaffold Action"
+                                ariaLabel="Quick Scaffold Action"
                                 onClick={() => setTick((t) => t + 1)}
                             />
                         </div>
@@ -1105,11 +1102,16 @@ const ControlShowcaseCell = memo(
                             {...inputThemeProps}
                             alias="workerSlots"
                             inputLabel="Worker Concurrency"
+                            decimals={0}
                             min={1}
                             max={64}
                             step={1}
+                            signed={undefined}
                             value={numVal}
-                            onChange={(v: unknown) => typeof v === 'number' && setNumVal(v)}
+                            onChange={(v: unknown) => {
+                                const parsed = typeof v === 'number' ? v : Number(v);
+                                if (!Number.isNaN(parsed)) setNumVal(parsed);
+                            }}
                         />
                     );
                 case 'CurrencyInput':
@@ -1142,8 +1144,7 @@ const ControlShowcaseCell = memo(
                             {...inputThemeProps}
                             alias="marketTicker"
                             inputLabel={`Equity (${activeStock.symbol})`}
-                            symbol={activeStock.symbol}
-                            defaultStock={activeStock.symbol}
+                            tickerSymbol={activeStock.symbol}
                             value={stockPrice}
                             onChange={(v: unknown) =>
                                 (typeof v === 'string' || typeof v === 'number') && setStockPrice(String(v))
@@ -1210,7 +1211,6 @@ const ControlShowcaseCell = memo(
                             alias="securityScopes"
                             inputLabel="Zero-Trust Scopes"
                             options={SCOPE_OPTIONS}
-                            inputOptions={SCOPE_OPTIONS}
                             value={checkedVals}
                             onChange={(next: unknown) => Array.isArray(next) && setCheckedVals(next as string[])}
                         />
@@ -1222,7 +1222,6 @@ const ControlShowcaseCell = memo(
                             alias="mcpTransport"
                             inputLabel="MCP Transport"
                             options={TRANSPORT_OPTIONS}
-                            inputOptions={TRANSPORT_OPTIONS}
                             value={radioVal}
                             onChange={(v: unknown) => typeof v === 'string' && setRadioVal(v)}
                         />
@@ -1234,7 +1233,6 @@ const ControlShowcaseCell = memo(
                             alias="streamingAdapter"
                             inputLabel="Streaming Adapter"
                             placeholder="Select adapter..."
-                            options={ADAPTER_OPTIONS}
                             inputOptions={ADAPTER_OPTIONS}
                             value={dropVal}
                             onChange={(v: unknown) => typeof v === 'string' && setDropVal(v)}
@@ -1708,7 +1706,7 @@ const ControlsComponents = ({ darkMode }: { darkMode?: boolean }) => {
                         <p className="controls-lead-text">
                             22 strongly typed, Formik-compatible interface controls and the{' '}
                             <strong>VectorSigma</strong> dynamic form engine from{' '}
-                            <code>@emeraldemperaur/mito-ui</code>—engineered across Skeuomorphic,
+                            <code>@emeraldemperaur/mito-ui</code> engineered across Skeuomorphic,
                             Neumorphic, Material, and Outline variants for high-integrity enterprise
                             and agentic workflows.
                         </p>

@@ -217,7 +217,7 @@ npx @emeraldemperaur/mito-ui init-mcp --oauth
                                 <i className="fa-solid fa-microchip"></i>
                             </div>
                             <h3>AI Components</h3>
-                            <p>
+                            <p style={{textAlign: 'justify'}}>
                                 Streaming <code>AISportello</code> RAG consoles, prompt workbenches, and SSE handlers across 17 AI provider targets.
                             </p>
                             <NavLink to="/components/ai" className="card-link">
@@ -230,7 +230,7 @@ npx @emeraldemperaur/mito-ui init-mcp --oauth
                                 <i className="fa-solid fa-sliders"></i>
                             </div>
                             <h3>UI Controls</h3>
-                            <p>
+                            <p style={{textAlign: 'justify'}}>
                                 Multi-variant inputs, schema-driven <code>VectorSigma</code> xForms, and tactile enterprise controls with WCAG 2.2 AA focus states.
                             </p>
                             <NavLink to="/components/controls" className="card-link">
@@ -243,8 +243,8 @@ npx @emeraldemperaur/mito-ui init-mcp --oauth
                                 <i className="fa-solid fa-photo-film"></i>
                             </div>
                             <h3>Multimedia Controls</h3>
-                            <p>
-                                Responsive media players, 3D coverflow showcases, and adaptive asset pipelines for high-density interfaces.
+                            <p style={{textAlign: 'justify'}}>
+                                4K cinema and lossless audio <code>MediaPlayer</code> stages, standalone transport decks, Plex/Jellyfin catalog cards, and VoIP <code>Intercom</code> consoles.
                             </p>
                             <NavLink to="/components/multimedia" className="card-link">
                                 View Multimedia →
@@ -256,7 +256,7 @@ npx @emeraldemperaur/mito-ui init-mcp --oauth
                                 <i className="fa-solid fa-layer-group"></i>
                             </div>
                             <h3>Modals &amp; Information</h3>
-                            <p>
+                            <p style={{textAlign: 'justify'}}>
                                 Context-aware dialogs, glassmorphic drawers, telemetry badges, and transient feedback overlays wired to <code>GlobalUIProvider</code>.
                             </p>
                             <NavLink to="/components/modals" className="card-link">
@@ -269,7 +269,7 @@ npx @emeraldemperaur/mito-ui init-mcp --oauth
                                 <i className="fa-solid fa-chart-pie"></i>
                             </div>
                             <h3>Data Visualization</h3>
-                            <p>
+                            <p style={{textAlign: 'justify'}}>
                                 High-throughput data tables, temporal analytics views, and strictly typed telemetry primitives built for operational scale.
                             </p>
                             <NavLink to="/components/data" className="card-link">
@@ -282,7 +282,7 @@ npx @emeraldemperaur/mito-ui init-mcp --oauth
                                 <i className="fa-solid fa-fingerprint"></i>
                             </div>
                             <h3>Authentication</h3>
-                            <p>
+                            <p style={{textAlign: 'justify'}}>
                                 Zero-trust sign-in surfaces, passkey &amp; biometric triggers, and federated identity flows ready for enterprise auth providers.
                             </p>
                             <NavLink to="/components/authentication" className="card-link">
